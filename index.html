@@ -1,0 +1,2519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F6F1E3" />
+  <meta name="description" content="YES Classes Panvel — single-file showcase of all 6 frontend tastes across 12 portal screens." />
+  <title>YES Classes Panvel — Master Multi-Frontend Showcase (All 6 Frontends)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --hub-bg: #EFE7D2;
+      --hub-panel: #F6F1E3;
+      --hub-card: #FFFDF6;
+      --hub-border: #D8CFB8;
+      --hub-ink-line: #1B2431;
+      --hub-text: #1B2431;
+      --hub-muted: #6E6A5E;
+      --hub-primary: #2B3A8F;
+      --hub-primary-hover: #1E2A6B;
+      --hub-accent: #B33A2B;
+      --hub-green: #1E7A4C;
+      --hub-radius: 10px;
+
+      /* Inner Screens Theme (FE0 & Core Portals) — Day Mode */
+      --fe0-bg: #f8fafc;
+      --fe0-bg-alt: #f1f5f9;
+      --fe0-card: #ffffff;
+      --fe0-card-sub: #f8fafc;
+      --fe0-card-border: #e2e8f0;
+      --fe0-card-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --fe0-text: #0f172a;
+      --fe0-text-muted: #64748b;
+      --fe0-primary: #4f46e5;
+      --fe0-primary-hover: #4338ca;
+      --fe0-input-bg: #ffffff;
+      --fe0-input-border: #cbd5e1;
+      --fe0-th-bg: #f1f5f9;
+      --fe0-th-text: #475569;
+      --fe0-board-bg: #1e293b;
+      --fe0-paper-bg: #fffdf6;
+      --fe0-paper-text: #1a1a1a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--hub-bg);
+      background-image: repeating-linear-gradient(transparent 0 27px, rgba(27, 36, 49, 0.045) 27px 28px);
+      color: var(--hub-text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Master Top Header — register masthead */
+    header.master-header {
+      background: var(--hub-panel);
+      border-bottom: 3px double var(--hub-ink-line);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 12px 20px 10px;
+    }
+
+    .header-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-badge {
+      background: var(--hub-accent);
+      color: var(--hub-card);
+      font-weight: 900;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      transform: rotate(-2deg);
+      transform-origin: center;
+      box-shadow: inset 0 0 0 2px var(--hub-card), inset 0 0 0 3px var(--hub-accent);
+      outline: 2px solid var(--hub-accent);
+      outline-offset: 2px;
+    }
+
+    .brand-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-subtitle {
+      font-size: 0.75rem;
+      color: var(--hub-muted);
+    }
+
+    .docket-chip {
+      font-family: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--hub-ink-line);
+      border-radius: 6px;
+      padding: 6px 12px;
+      background: var(--hub-card);
+      white-space: nowrap;
+    }
+
+    .docket-chip b { color: var(--hub-accent); }
+
+    .view-mode-tabs {
+      display: flex;
+      background: var(--hub-card);
+      border: 1px solid var(--hub-ink-line);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .view-tab-btn {
+      background: transparent;
+      border: 0;
+      color: var(--hub-muted);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+
+    .view-tab-btn:hover { color: var(--hub-text); }
+
+    .view-tab-btn.active {
+      background: var(--hub-ink-line);
+      color: var(--hub-card);
+      box-shadow: none;
+    }
+
+    .device-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--hub-card);
+      border: 1px solid var(--hub-ink-line);
+      border-radius: 8px;
+      padding: 3px 6px;
+    }
+
+    .device-btn {
+      background: transparent;
+      border: 0;
+      color: var(--hub-muted);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .device-btn:hover { color: var(--hub-text); }
+
+    .device-btn.active {
+      background: var(--hub-panel);
+      color: var(--hub-text);
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px var(--hub-border);
+    }
+
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      background: var(--hub-card);
+      border: 1px solid var(--hub-ink-line);
+      color: var(--hub-text);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover { border-color: var(--hub-accent); color: var(--hub-accent); }
+
+    /* Seal of approval — green wax seal, distinct from the red selection stamp */
+    .seal-btn {
+      display: flex;
+      align-items: center;
+      background: transparent;
+      border: 1px dashed var(--hub-green);
+      color: var(--hub-green);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .seal-btn:hover { background: rgba(30, 122, 76, 0.1); }
+
+    .fe-pill.sealed { border-style: double; border-width: 3px; border-color: var(--hub-green); }
+
+    .fe-pill .seal-star { color: var(--hub-green); font-weight: 900; }
+
+    .btn-seal {
+      background: transparent;
+      color: var(--hub-green);
+      border: 1px dashed var(--hub-green);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-seal:hover { background: rgba(30, 122, 76, 0.1); }
+
+    .gallery-card { position: relative; }
+
+    .gallery-card.sealed-card::after {
+      content: 'APPROVED';
+      position: absolute;
+      top: 22px;
+      right: -38px;
+      transform: rotate(35deg);
+      transform-origin: center;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-weight: 900;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      color: var(--hub-accent);
+      border: 3px double var(--hub-accent);
+      border-radius: 4px;
+      padding: 6px 14px;
+      background: rgba(255, 253, 246, 0.88);
+      pointer-events: none;
+    }
+
+    /* Taste stamps — the signature: rubber-stamp selection */
+    .fe-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+      padding: 6px 2px 8px;
+      scrollbar-width: thin;
+    }
+
+    .fe-pill {
+      background: var(--hub-card);
+      border: 1px solid var(--hub-ink-line);
+      color: var(--hub-text);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s, box-shadow 0.2s, transform 0.15s;
+      transform-origin: center;
+    }
+
+    .fe-pill:hover {
+      border-color: var(--hub-accent);
+      color: var(--hub-accent);
+    }
+
+    .fe-pill.active {
+      background: rgba(179, 58, 43, 0.07);
+      border: 2px solid var(--hub-accent);
+      color: var(--hub-accent);
+      font-weight: 800;
+      transform: rotate(-1.2deg);
+      box-shadow: 0 0 0 1px var(--hub-card), 0 0 0 2px rgba(179, 58, 43, 0.55);
+    }
+
+    .fe-pill .tag-badge {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(27, 36, 49, 0.08);
+    }
+
+    .fe-pill.active .tag-badge { background: rgba(179, 58, 43, 0.14); }
+
+    /* Screen index strip — ink file divider */
+    .screens-bar {
+      background: var(--hub-ink-line);
+      color: var(--hub-panel);
+      border-bottom: 3px double var(--hub-ink-line);
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+      font-size: 0.8rem;
+    }
+
+    .screens-bar-label {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.7rem;
+      color: var(--hub-bg);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      margin-right: 4px;
+      opacity: 0.75;
+    }
+
+    .screen-pill {
+      background: transparent;
+      border: 1px solid rgba(246, 241, 227, 0.35);
+      color: var(--hub-panel);
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .screen-pill:hover {
+      background: rgba(246, 241, 227, 0.12);
+      color: #fff;
+    }
+
+    .screen-pill.active {
+      background: var(--hub-accent);
+      border-color: var(--hub-accent);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* Main Showcase Stage — paper desk */
+    main.stage-area {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      padding: 22px 20px 30px;
+      background: transparent;
+    }
+
+    .viewport-frame {
+      width: 100%;
+      max-width: 100%;
+      background: var(--fe0-bg, #fff);
+      color: var(--fe0-text, #111);
+      border-radius: 4px;
+      border: 1px solid var(--hub-ink-line);
+      box-shadow: 7px 7px 0 rgba(27, 36, 49, 0.9);
+      overflow: hidden;
+      transition: max-width 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s, color 0.2s;
+      position: relative;
+    }
+
+    .viewport-frame.laptop { max-width: 1200px; }
+    .viewport-frame.tablet { max-width: 768px; }
+    .viewport-frame.mobile { max-width: 390px; }
+
+    /* Gallery Grid View */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 24px;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .gallery-card {
+      background: var(--hub-card);
+      border: 1px solid var(--hub-ink-line);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 5px 5px 0 rgba(27, 36, 49, 0.9);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 7px 10px 0 rgba(27, 36, 49, 0.9);
+      border-color: var(--hub-ink-line);
+    }
+
+    .gallery-card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--hub-ink-line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--hub-panel);
+    }
+
+    .gallery-card-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 900;
+      font-size: 1.02rem;
+    }
+
+    .gallery-card-meta {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--hub-muted);
+    }
+
+    .gallery-preview-frame {
+      height: 380px;
+      overflow-y: auto;
+      background: var(--fe0-bg, #fff);
+      color: var(--fe0-text, #111);
+      padding: 16px;
+      position: relative;
+    }
+
+    .gallery-card-footer {
+      padding: 12px 18px;
+      background: var(--hub-panel);
+      border-top: 1px solid var(--hub-ink-line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-open-screen {
+      background: var(--hub-ink-line);
+      color: var(--hub-card);
+      border: 0;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-open-screen:hover { background: var(--hub-accent); }
+
+    .btn-open-screen:hover { background: var(--hub-accent); }
+
+    /* Screen View Container */
+    #activeScreenContainer {
+      width: 100%;
+      min-height: 800px;
+    }
+
+    /* ---- Web Interface Guidelines compliance (hub chrome) ---- */
+    html {
+      color-scheme: light;
+      -webkit-tap-highlight-color: rgba(179, 58, 43, 0.22);
+      scroll-padding-top: 150px;
+    }
+    body { overflow-x: hidden; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; z-index: 2000;
+      padding: 8px 16px; background: var(--hub-ink-line); color: var(--hub-card);
+      border-radius: 6px; font-weight: 700; font-size: 0.85rem; text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; }
+    :focus-visible { outline: 3px solid var(--hub-primary); outline-offset: 2px; border-radius: 4px; }
+    :focus:not(:focus-visible) { outline: none; }
+    .master-header button, .screens-bar button,
+    #activeScreenContainer button, .gallery-card button { touch-action: manipulation; }
+    #activeScreenContainer h1, #activeScreenContainer h2,
+    #activeScreenContainer h3, #activeScreenContainer h4,
+    .gallery-preview-frame h1, .gallery-preview-frame h2,
+    .gallery-preview-frame h3, .gallery-preview-frame h4 { text-wrap: balance; }
+    #activeScreenContainer p, #activeScreenContainer li, #activeScreenContainer td,
+    .gallery-preview-frame p, .gallery-preview-frame li, .gallery-preview-frame td { overflow-wrap: break-word; }
+    .gallery-preview-frame { overscroll-behavior: contain; }
+    /* ---- Night file: the register after hours (same design language, ink-dark) ---- */
+    html[data-hub-theme="night"] {
+      color-scheme: dark;
+      --hub-bg: #101219;
+      --hub-panel: #171A26;
+      --hub-card: #1E2233;
+      --hub-border: #2E3550;
+      --hub-ink-line: #E4DCC6;
+      --hub-text: #ECE7D6;
+      --hub-muted: #9C97A8;
+      --hub-primary: #9AA3FF;
+      --hub-primary-hover: #C0C6FF;
+      --hub-accent: #E0684F;
+      --hub-green: #34D399;
+
+      /* Inner Screens Theme (FE0 & Core Portals) — Night Mode */
+      --fe0-bg: #0b0c16;
+      --fe0-bg-alt: #090a12;
+      --fe0-card: #141628;
+      --fe0-card-sub: #171a33;
+      --fe0-card-border: #232742;
+      --fe0-card-shadow: none;
+      --fe0-text: #ffffff;
+      --fe0-text-muted: #94a3b8;
+      --fe0-primary: #6366f1;
+      --fe0-primary-hover: #4f46e5;
+      --fe0-input-bg: #0b0c16;
+      --fe0-input-border: #232742;
+      --fe0-th-bg: #131526;
+      --fe0-th-text: #818cf8;
+      --fe0-board-bg: #0b0c16;
+      --fe0-paper-bg: #171a2b;
+      --fe0-paper-text: #f1f5f9;
+    }
+    html[data-hub-theme="night"] body {
+      background-image: repeating-linear-gradient(transparent 0 27px, rgba(228, 220, 198, 0.06) 27px 28px);
+    }
+    html[data-hub-theme="night"] .screens-bar { background: #0B0D14; }
+    html[data-hub-theme="night"] .screen-pill { border-color: rgba(236, 231, 214, 0.35); color: #ECE7D6; }
+    html[data-hub-theme="night"] .viewport-frame,
+    html[data-hub-theme="night"] .gallery-card { box-shadow: 7px 7px 0 rgba(0, 0, 0, 0.6); }
+    html[data-hub-theme="night"] .gallery-card:hover { box-shadow: 7px 10px 0 rgba(0, 0, 0, 0.6); }
+    html[data-hub-theme="night"] .brand-logo-badge {
+      box-shadow: inset 0 0 0 2px #1E2233, inset 0 0 0 3px var(--hub-accent);
+      color: #fff;
+    }
+    html[data-hub-theme="night"] .fe-pill .tag-badge { background: rgba(228, 220, 198, 0.12); }
+    /* ---- Night sheets for the bespoke landing previews ---- */
+    html[data-hub-theme="night"] .fe2-wrap { background: #0a0a0c !important; color: #f5f1e6 !important; }
+    html[data-hub-theme="night"] .fe2-top { border-color: #26262b !important; }
+    html[data-hub-theme="night"] .fe2-brand em, html[data-hub-theme="night"] .fe2-kicker, html[data-hub-theme="night"] .fe2-hero h1 em { color: #f5b301 !important; }
+    html[data-hub-theme="night"] .fe2-subtext { color: #a9a49a !important; }
+    html[data-hub-theme="night"] .fe2-marquee { border-color: #26262b !important; color: #8f8a7d !important; }
+    html[data-hub-theme="night"] .fe2-rank-box { background: #131316 !important; border-color: #26262b !important; color: #f5f1e6 !important; }
+    html[data-hub-theme="night"] .fe2-rank-box b { color: #f5b301 !important; }
+    html[data-hub-theme="night"] .fe2-rank-lbl { color: #8f8a7d !important; }
+    html[data-hub-theme="night"] .fe2-card { background: #131316 !important; border-color: #26262b !important; }
+    html[data-hub-theme="night"] .fe2-card h3 { color: #f5f1e6 !important; }
+    html[data-hub-theme="night"] .fe2-card p { color: #a9a49a !important; }
+    html[data-hub-theme="night"] .fe2-tag { color: #f5b301 !important; }
+    html[data-hub-theme="night"] .fe2-card span { color: #f5b301 !important; }
+    html[data-hub-theme="night"] .fe2-btn { background: #f5b301 !important; color: #111 !important; }
+    html[data-hub-theme="night"] .fe1-wrap { background: #14112B !important; color: #EDEBFF !important; }
+    html[data-hub-theme="night"] .fe1-nav { background: rgba(30, 24, 64, 0.94) !important; border-color: #3D3670 !important; }
+    html[data-hub-theme="night"] .fe1-nav div { color: #B9B2E8 !important; }
+    html[data-hub-theme="night"] .fe1-wrap h2 { color: #EDEBFF !important; }
+    html[data-hub-theme="night"] .fe1-card { background: #221D45 !important; border-color: #3D3670 !important; box-shadow: none !important; }
+    html[data-hub-theme="night"] .fe1-card h3 { color: #EDEBFF !important; }
+    html[data-hub-theme="night"] .fe1-card p { color: #B9B2E8 !important; }
+    html[data-hub-theme="night"] .fe1-tag { background: #342D6B !important; color: #C9C2FF !important; }
+    html[data-hub-theme="night"] .fe1-price { color: #EDEBFF !important; }
+    html[data-hub-theme="night"] .fe1-price s { color: #8B84C0 !important; }
+    html[data-hub-theme="night"] .fe3-wrap { background: #10201E !important; color: #FFF3D6 !important; }
+    html[data-hub-theme="night"] .fe3-bubble { background: #1A322E !important; border-color: #FFD23F !important; box-shadow: 8px 8px 0 rgba(255, 210, 63, 0.35) !important; }
+    html[data-hub-theme="night"] .fe3-card { background: #1A322E !important; border-color: #FFD23F !important; box-shadow: 6px 6px 0 rgba(255, 210, 63, 0.35) !important; }
+    html[data-hub-theme="night"] .fe3-wrap h2 { color: #FFF3D6 !important; }
+    html[data-hub-theme="night"] .fe4-wrap { background: #141311 !important; color: #F2EDDF !important; }
+    html[data-hub-theme="night"] .fe4-mast { border-color: #F2EDDF !important; }
+    html[data-hub-theme="night"] .fe4-mast h1 { color: #F2EDDF !important; }
+    html[data-hub-theme="night"] .fe4-rule { border-color: #F2EDDF !important; }
+    html[data-hub-theme="night"] .fe4-wrap h3 { color: #F2EDDF !important; }
+    html[data-hub-theme="night"] .fe4-cols { column-rule-color: rgba(242, 237, 223, 0.25) !important; }
+    html[data-hub-theme="night"] .fe4-table th { background: #F2EDDF !important; color: #141311 !important; }
+    html[data-hub-theme="night"] .fe4-table th, html[data-hub-theme="night"] .fe4-table td { border-color: #5A564C !important; }
+    html[data-hub-theme="night"] .fe4-box { border-color: #F2EDDF !important; }
+    html[data-hub-theme="night"] .fe4-body > div:last-child { border-color: #F2EDDF !important; }
+    html[data-hub-theme="night"] .fe5-wrap { background: #020617 !important; color: #F1F5F9 !important; }
+    html[data-hub-theme="night"] .fe5-nav { background: #0F172A !important; border-color: #1E293B !important; }
+    html[data-hub-theme="night"] .fe5-logo { color: #F1F5F9 !important; }
+    html[data-hub-theme="night"] .fe5-nav button { background: #1E293B !important; color: #F1F5F9 !important; border-color: #334155 !important; }
+    html[data-hub-theme="night"] .fe5-nav .fe5-btn, html[data-hub-theme="night"] .fe5-btn { background: #059669 !important; color: #fff !important; }
+    html[data-hub-theme="night"] .fe5-hero { background: #0F172A !important; border-color: #1E293B !important; }
+    html[data-hub-theme="night"] .fe5-hero h1 { color: #F1F5F9 !important; }
+    html[data-hub-theme="night"] .fe5-hero p { color: #94A3B8 !important; }
+    html[data-hub-theme="night"] .fe5-check { color: #CBD5E1 !important; }
+    html[data-hub-theme="night"] .fe5-tab-card, html[data-hub-theme="night"] .fe5-price-card { background: #0F172A !important; border-color: #1E293B !important; }
+    html[data-hub-theme="night"] .fe5-tab-card h3 { color: #34D399 !important; }
+    html[data-hub-theme="night"] .fe5-tab-card p, html[data-hub-theme="night"] .fe5-price-card p { color: #94A3B8 !important; }
+    html[data-hub-theme="night"] .fe5-price-card h4 { color: #F1F5F9 !important; }
+    html[data-hub-theme="night"] .fe5-price-card.feat { border-color: #059669 !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .gallery-card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to showcase content</a>
+  <!-- MASTER TOP CONTROLLER -->
+  <header class="master-header">
+    <div class="header-row-1">
+      <div class="brand-wrap">
+        <div class="brand-logo-badge" aria-hidden="true">YES</div>
+        <div>
+          <div class="brand-title">The Taste Register — YES Classes Panvel</div>
+          <div class="brand-subtitle">6 tastes on file • 12 screens each • stamp the one the owner picks</div>
+        </div>
+      </div>
+
+      <div class="docket-chip" aria-live="polite" title="Currently filed view">DOCKET&nbsp;No.&nbsp;<b id="docketReadout">FE0 · LANDING · FULL</b></div>
+
+      <div class="view-mode-tabs">
+        <button class="view-tab-btn active" id="btnSingleView" onclick="setViewMode('single')">🖥️ Single Screen View</button>
+        <button class="view-tab-btn" id="btnGalleryView" onclick="setViewMode('gallery')">🔲 6-Frontend Gallery Grid</button>
+      </div>
+
+      <div class="device-controls">
+        <button class="device-btn active" onclick="setDevice('full', this)">🖥️ Full</button>
+        <button class="device-btn" onclick="setDevice('laptop', this)">💻 Laptop (1200px)</button>
+        <button class="device-btn" onclick="setDevice('tablet', this)">📱 Tablet (768px)</button>
+        <button class="device-btn" onclick="setDevice('mobile', this)">📱 Mobile (390px)</button>
+      </div>
+
+      <button id="themeToggle" class="theme-toggle" onclick="toggleHubTheme()" aria-pressed="false" title="Switch day / night across every screen">
+        <span data-ticon aria-hidden="true">🌙</span>&nbsp;<span data-tlabel>Night</span>
+      </button>
+
+      <button id="sealToggle" class="seal-btn" onclick="toggleSeal(currentFrontend)" aria-pressed="false" title="Seal the open file as the approved taste">
+        <span aria-hidden="true">✓</span>&nbsp;<span data-seal-label>Seal this file</span>
+      </button>
+    </div>
+
+    <!-- Frontend Variant Pills -->
+    <div class="fe-pills-row">
+      <button class="fe-pill active" onclick="selectFrontend('fe0', this)">
+        🌟 Frontend 0: Full Platform <span class="tag-badge">12 Screens</span>
+      </button>
+      <button class="fe-pill" onclick="selectFrontend('fe1', this)">
+        🟣 Frontend 1: Modern Gradient <span class="tag-badge">Port 3001</span>
+      </button>
+      <button class="fe-pill" onclick="selectFrontend('fe2', this)">
+        🌙 Frontend 2: Dark Toppers <span class="tag-badge">Port 3002</span>
+      </button>
+      <button class="fe-pill" onclick="selectFrontend('fe3', this)">
+        🎨 Frontend 3: Junior Playground <span class="tag-badge">Port 3003</span>
+      </button>
+      <button class="fe-pill" onclick="selectFrontend('fe4', this)">
+        📰 Frontend 4: Panvel Scholar <span class="tag-badge">Port 3004</span>
+      </button>
+      <button class="fe-pill" onclick="selectFrontend('fe5', this)">
+        💻 Frontend 5: Campus SaaS OS <span class="tag-badge">Port 3005</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- SECONDARY SCREEN SELECTOR (Active when Frontend 0 is selected) -->
+  <div class="screens-bar" id="screensBar">
+    <span class="screens-bar-label">Portal Screens:</span>
+    <button class="screen-pill active" onclick="switchScreen('landing', this)">🏠 Landing / Catalog</button>
+    <button class="screen-pill" onclick="switchScreen('student-dash', this)">🎓 Student Dashboard</button>
+    <button class="screen-pill" onclick="switchScreen('drm-video', this)">📹 DRM Video (240p & Watermark)</button>
+    <button class="screen-pill" onclick="switchScreen('notes-sandbox', this)">📄 Canvas Notes Sandbox</button>
+    <button class="screen-pill" onclick="switchScreen('ai-doubts', this)">🤖 AI Doubt Desk</button>
+    <button class="screen-pill" onclick="switchScreen('cbt-exam', this)">🏆 CBT Exam Simulator</button>
+    <button class="screen-pill" onclick="switchScreen('teacher-studio', this)">👨‍🏫 Teacher Studio</button>
+    <button class="screen-pill" onclick="switchScreen('teacher-whiteboard', this)">🎨 Stylus Whiteboard</button>
+    <button class="screen-pill" onclick="switchScreen('teacher-upload', this)">📤 Lecture Upload & HLS</button>
+    <button class="screen-pill" onclick="switchScreen('admin-telemetry', this)">🛡️ Admin Telemetry</button>
+    <button class="screen-pill" onclick="switchScreen('admin-forensics', this)">🔍 Watermark Decoder</button>
+    <button class="screen-pill" onclick="switchScreen('admin-batches', this)">🧾 Batch Fees & GST</button>
+  </div>
+
+  <!-- SHOWCASE STAGE -->
+  <main class="stage-area" id="main-content">
+    <!-- SINGLE SCREEN VIEWPORT -->
+    <div class="viewport-frame" id="viewportFrame">
+      <div id="activeScreenContainer">
+        <!-- Rendered Screen Content Injected by JavaScript -->
+      </div>
+    </div>
+
+    <!-- GALLERY GRID VIEWPORT -->
+    <div class="gallery-grid" id="galleryContainer" style="display: none;">
+      <!-- 6 Frontends Preview Cards Injected by JavaScript -->
+    </div>
+  </main>
+
+  <script>
+    // State
+    let currentFrontend = 'fe0';
+    let currentScreen = 'landing';
+    let viewMode = 'single';
+    let currentDevice = 'full';
+    const VALID_FES = ['fe0', 'fe1', 'fe2', 'fe3', 'fe4', 'fe5'];
+    const VALID_SCREENS = ['landing', 'student-dash', 'drm-video', 'notes-sandbox', 'ai-doubts', 'cbt-exam', 'teacher-studio', 'teacher-whiteboard', 'teacher-upload', 'admin-telemetry', 'admin-forensics', 'admin-batches'];
+    const VALID_DEVICES = ['full', 'laptop', 'tablet', 'mobile'];
+
+    // File docket readout — names the exact view on record.
+    const FE_SHORT = { fe0: 'FE0', fe1: 'FE1', fe2: 'FE2', fe3: 'FE3', fe4: 'FE4', fe5: 'FE5' };
+    function updateDocket() {
+      const el = document.getElementById('docketReadout');
+      const base = (FE_SHORT[currentFrontend] || currentFrontend) + ' · ' + currentScreen.toUpperCase().replace(/-/g, ' ') + ' · ' + currentDevice.toUpperCase();
+      if (el) el.textContent = base + (approval ? ' · ★ ' + (FE_SHORT[approval] || approval) + ' SEALED' : '');
+      const sl = document.querySelector('[data-seal-label]');
+      const sealedNow = approval !== null && approval === currentFrontend;
+      if (sl) sl.textContent = sealedNow ? 'Break seal' : 'Seal this file';
+      const sb = document.getElementById('sealToggle');
+      if (sb) sb.setAttribute('aria-pressed', sealedNow ? 'true' : 'false');
+    }
+
+    // Seal of approval — one taste filed as approved, persisted in the register.
+    let approval = null;
+    try { approval = localStorage.getItem('yes-hub-approval') || null; } catch (e) {}
+    if (approval !== null && !FE_SHORT[approval]) approval = null;
+    function toggleSeal(feId) {
+      if (approval === feId) {
+        if (!confirm('Break the seal on ' + feId.toUpperCase() + '? The register will show no approved taste.')) return;
+        approval = null;
+      } else {
+        approval = feId;
+      }
+      try { localStorage.setItem('yes-hub-approval', approval || ''); } catch (e) {}
+      refreshSealUI();
+    }
+    function refreshSealUI() {
+      document.querySelectorAll('.fe-pill').forEach(pill => {
+        const m = (pill.getAttribute('onclick') || '').match(/'(fe\d)'/);
+        const on = m !== null && m[1] === approval;
+        pill.classList.toggle('sealed', on);
+        let star = pill.querySelector('.seal-star');
+        if (on && !star) {
+          star = document.createElement('span');
+          star.className = 'seal-star';
+          star.setAttribute('aria-hidden', 'true');
+          star.textContent = ' ★';
+          pill.appendChild(star);
+        }
+        if (!on && star) star.remove();
+      });
+      if (viewMode === 'gallery') renderGalleryCards();
+      updateDocket();
+    }
+    // Day / night showcase theme — flips hub chrome + every variant taste.
+    let hubTheme = 'day';
+    try { hubTheme = localStorage.getItem('yes-hub-theme') || 'day'; } catch (e) {}
+    if (hubTheme !== 'day' && hubTheme !== 'night') hubTheme = 'day';
+    function applyHubTheme() {
+      document.documentElement.setAttribute('data-hub-theme', hubTheme);
+      const night = hubTheme === 'night';
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.setAttribute('aria-pressed', night ? 'true' : 'false');
+        const icon = btn.querySelector('[data-ticon]');
+        const label = btn.querySelector('[data-tlabel]');
+        if (icon) icon.textContent = night ? '☀️' : '🌙';
+        if (label) label.textContent = night ? 'Day' : 'Night';
+      }
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', night ? '#101219' : '#F6F1E3');
+      try { localStorage.setItem('yes-hub-theme', hubTheme); } catch (e) {}
+    }
+    function toggleHubTheme() {
+      hubTheme = hubTheme === 'night' ? 'day' : 'night';
+      applyHubTheme();
+      if (viewMode === 'gallery') { renderGalleryCards(); syncHash(); updateDocket(); }
+      else updateView();
+    }
+    // URL reflects state (guidelines: deep-link filters/tabs/views)
+    function syncHash() {
+      try { history.replaceState(null, '', '#' + currentFrontend + '/' + currentScreen + '/' + currentDevice); } catch (e) {}
+    }
+    function readHash() {
+      const parts = (location.hash || '').replace(/^#\/?/, '').split('/');
+      if (VALID_FES.includes(parts[0])) currentFrontend = parts[0];
+      if (VALID_SCREENS.includes(parts[1])) currentScreen = parts[1];
+      if (VALID_DEVICES.includes(parts[2])) currentDevice = parts[2];
+    }
+    function activatePillsFromState() {
+      document.querySelectorAll('.fe-pill').forEach(el => {
+        el.classList.toggle('active', (el.getAttribute('onclick') || '').includes("'" + currentFrontend + "'"));
+      });
+      document.querySelectorAll('.screen-pill').forEach(el => {
+        el.classList.toggle('active', (el.getAttribute('onclick') || '').includes("'" + currentScreen + "'"));
+      });
+      const order = ['full', 'laptop', 'tablet', 'mobile'];
+      document.querySelectorAll('.device-btn').forEach((el, i) => {
+        el.classList.toggle('active', order[i] === currentDevice);
+      });
+      const frame = document.getElementById('viewportFrame');
+      if (frame) frame.className = 'viewport-frame ' + (currentDevice === 'full' ? '' : currentDevice);
+    }
+
+    // --------------------------------------------------------------------------
+    // SCREEN TEMPLATES
+    // --------------------------------------------------------------------------
+
+    // FRONTEND 1: Modern Gradient Template
+    function renderFE1() {
+      return `
+        <style>
+          .fe1-wrap {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            background: radial-gradient(1100px 500px at 15% -5%, #ddd0ff 0%, transparent 60%), radial-gradient(900px 480px at 95% 0%, #ffd9ec 0%, transparent 55%), #f6f5ff;
+            color: #17122e;
+            padding: 30px 20px;
+            min-height: 800px;
+          }
+          .fe1-nav { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto 30px; background: rgba(255,255,255,0.85); padding: 14px 22px; border-radius: 999px; border: 1px solid #e7e4fb; }
+          .fe1-logo { font-weight: 900; font-size: 1.2rem; }
+          .fe1-logo span { background: linear-gradient(90deg, #5b3df5, #9333ea); -webkit-background-clip: text; color: transparent; }
+          .fe1-hero { background: linear-gradient(135deg, #1d1445 0%, #4c1d95 55%, #7c3aed 100%); color: #fff; border-radius: 28px; padding: 40px; max-width: 1100px; margin: 0 auto 30px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; position: relative; overflow: hidden; }
+          .fe1-hero h1 { font-size: 2.5rem; line-height: 1.1; margin: 12px 0; }
+          .fe1-eyebrow { color: #f59e0b; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; }
+          .fe1-badge-card { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 24px; }
+          .fe1-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; max-width: 1100px; margin: 0 auto; }
+          .fe1-card { background: #fff; border: 1px solid #e7e4fb; border-radius: 20px; padding: 22px; box-shadow: 0 4px 20px rgba(91,61,245,0.06); }
+          .fe1-tag { font-size: 0.72rem; font-weight: 800; color: #5b3df5; background: #ede9fe; padding: 4px 10px; border-radius: 999px; }
+          .fe1-price { font-size: 1.3rem; font-weight: 800; margin: 12px 0 6px; }
+          .fe1-btn { background: linear-gradient(90deg, #5b3df5, #9333ea); color: #fff; border: 0; padding: 10px 18px; border-radius: 999px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
+        </style>
+        <div class="fe1-wrap">
+          <div class="fe1-nav">
+            <div class="fe1-logo">YES <span>Classes Panvel</span></div>
+            <div style="display:flex; gap:16px; font-size:0.9rem; font-weight:600; color:#5f5a7d;">
+              <span>Courses</span> <span>Portals</span> <span>Free Demo</span>
+            </div>
+            <a class="fe1-btn" href="#courses">Join 2026 Batches</a>
+          </div>
+          <div class="fe1-hero">
+            <div>
+              <span class="fe1-eyebrow">PANVEL • JEE • NEET • MHT-CET • SCIENCE • COMMERCE</span>
+              <h1>Rank in JEE/NEET/CET without leaving Panvel.</h1>
+              <p style="color:#d8b4fe; line-height:1.6; margin-bottom:20px;">YES Classes Panvel (Youth Education Society) — hybrid classroom + app learning for 8th–12th Science & Commerce. 2 free demo lectures per batch, Marathi + English, 240p low-data mode.</p>
+              <div style="display:flex; gap:12px;">
+                <button class="fe1-btn" style="background:#fff; color:#1d1445;">Explore 6 Batches</button>
+                <button class="fe1-btn" style="background:transparent; border:1px solid #fff;">Watch Free Demo</button>
+              </div>
+            </div>
+            <div class="fe1-badge-card">
+              <span class="fe1-tag" style="background:#f59e0b; color:#fff;">FREE DEMO • 2 LECTURES</span>
+              <h3 style="margin:12px 0 6px; font-size:1.2rem;">Rotational Dynamics — Moment of Inertia</h3>
+              <p style="font-size:0.85rem; color:#e9d5ff;">Physics • MHT-CET + JEE • 62 min • Marathi/English</p>
+              <div style="margin-top:16px; display:flex; gap:6px; flex-wrap:wrap;">
+                <span style="font-size:0.75rem; background:rgba(255,255,255,0.15); padding:3px 8px; border-radius:999px;">240p Konkan mode</span>
+                <span style="font-size:0.75rem; background:rgba(255,255,255,0.15); padding:3px 8px; border-radius:999px;">Watermark Protected</span>
+                <span style="font-size:0.75rem; background:rgba(255,255,255,0.15); padding:3px 8px; border-radius:999px;">Notes + DPP Free</span>
+              </div>
+            </div>
+          </div>
+          <h2 style="max-width:1100px; margin:0 auto 16px; font-size:1.5rem;">Choose your 2026 batch (YES Classes Panvel)</h2>
+          <div class="fe1-grid">
+            <div class="fe1-card">
+              <span class="fe1-tag">JEE MAIN + ADV</span>
+              <h3 style="margin:8px 0;">JEE Sankalp Rankers (11th–12th)</h3>
+              <p style="font-size:0.85rem; color:#5f5a7d; line-height:1.5;">Physics • Chemistry • Maths with DPPs and NTA mock arena.</p>
+              <div class="fe1-price" translate="no">₹3,999 <s style="color:#999; font-size:0.9rem;">₹9,999</s></div>
+              <button class="fe1-btn" style="width:100%; text-align:center;">2 Free Demos</button>
+            </div>
+            <div class="fe1-card">
+              <span class="fe1-tag">NEET-UG</span>
+              <h3 style="margin:8px 0;">NEET Shaurya Medical Champions</h3>
+              <p style="font-size:0.85rem; color:#5f5a7d; line-height:1.5;">NCERT Line-by-Line Botany, Zoology, Physics & Chemistry.</p>
+              <div class="fe1-price" translate="no">₹3,499 <s style="color:#999; font-size:0.9rem;">₹8,999</s></div>
+              <button class="fe1-btn" style="width:100%; text-align:center;">2 Free Demos</button>
+            </div>
+            <div class="fe1-card">
+              <span class="fe1-tag">MHT-CET PCM/PCB</span>
+              <h3 style="margin:8px 0;">MHT-CET Target Toppers Crash</h3>
+              <p style="font-size:0.85rem; color:#5f5a7d; line-height:1.5;">State-board shortcuts • +2/0 Maths strategy • 20 full mocks.</p>
+              <div class="fe1-price" translate="no">₹1,999 <s style="color:#999; font-size:0.9rem;">₹4,999</s></div>
+              <button class="fe1-btn" style="width:100%; text-align:center;">2 Free Demos</button>
+            </div>
+            <div class="fe1-card">
+              <span class="fe1-tag">11–12 COMMERCE</span>
+              <h3 style="margin:8px 0;">HSC Commerce Toppers + CA Pre</h3>
+              <p style="font-size:0.85rem; color:#5f5a7d; line-height:1.5;">Accounts • Economics • OCM • SP with ledger lab exercises.</p>
+              <div class="fe1-price" translate="no">₹1,799 <s style="color:#999; font-size:0.9rem;">₹4,499</s></div>
+              <button class="fe1-btn" style="width:100%; text-align:center;">2 Free Demos</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // FRONTEND 2: Dark Toppers Template
+    function renderFE2() {
+      return `
+        <style>
+          .fe2-wrap {
+            background: #faf8f5; color: #1c1917; font-family: Georgia, serif; padding: 30px 20px; min-height: 800px;
+          }
+          .fe2-top { border-bottom: 1px solid #e7e5e4; padding-bottom: 14px; display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto; }
+          .fe2-brand { font-family: system-ui; font-weight: 900; letter-spacing: 0.1em; font-size: 0.85rem; }
+          .fe2-brand em { color: #d97706; font-style: normal; }
+          .fe2-hero { max-width: 1100px; margin: 30px auto; }
+          .fe2-kicker { font-family: system-ui; font-size: 0.72rem; letter-spacing: 0.2em; color: #d97706; font-weight: 800; }
+          .fe2-hero h1 { font-size: 3.2rem; line-height: 1.05; margin: 14px 0; font-weight: 900; color: #1c1917; }
+          .fe2-hero h1 em { color: #d97706; font-style: italic; }
+          .fe2-subtext { color: #57534e; max-width: 600px; line-height: 1.6; font-family: system-ui; }
+          .fe2-marquee { border-top: 1px solid #e7e5e4; border-bottom: 1px solid #e7e5e4; padding: 10px 0; font-family: system-ui; font-size: 0.8rem; color: #78716c; margin: 24px 0; letter-spacing: 0.1em; }
+          .fe2-ranks { display: flex; gap: 14px; max-width: 1100px; margin: 0 auto 30px; }
+          .fe2-rank-box { flex: 1; background: #ffffff; border: 1px solid #e7e5e4; border-radius: 14px; padding: 18px; text-align: center; font-family: system-ui; }
+          .fe2-rank-box b { font-size: 2rem; color: #d97706; }
+          .fe2-rank-lbl { color: #78716c; font-size: 0.85rem; }
+          .fe2-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+          .fe2-card { background: #ffffff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px; font-family: system-ui; }
+          .fe2-card h3 { font-family: Georgia, serif; margin: 8px 0; font-size: 1.25rem; color: #1c1917; }
+          .fe2-card p { color: #78716c; font-size: 0.9rem; line-height: 1.5; }
+          .fe2-tag { color: #d97706; font-size: 0.7rem; font-weight: 800; }
+          .fe2-btn { background: #d97706; color: #ffffff; font-family: system-ui; font-weight: 800; padding: 8px 16px; border-radius: 999px; text-decoration: none; border: 0; cursor: pointer; }
+        </style>
+        <div class="fe2-wrap">
+          <div class="fe2-top">
+            <div class="fe2-brand">YES CLASSES <em>PANVEL</em> — EST. RESULTS</div>
+            <button class="fe2-btn">Admissions 2026</button>
+          </div>
+          <div class="fe2-hero">
+            <div class="fe2-kicker">DARK TOPPERS EDITION • JEE • NEET • CET • COMMERCE</div>
+            <h1>Panvel toppers are <em>made after 9pm.</em></h1>
+            <p class="fe2-subtext">Night revision batches, Sunday All-Panvel mocks, 1:1 faculty doubt sessions. YES Classes dark-room discipline — projector, podium, percentile.</p>
+          </div>
+          <div class="fe2-marquee">AIR MINDSET • 98.2 %ILE CET 2025 • 640/720 NEET • JEE ADV QUALIFIED • HSC 96% COMMERCE • PANVEL CAMPUS</div>
+          <div class="fe2-ranks">
+            <div class="fe2-rank-box"><b translate="no">640</b><br><span class="fe2-rank-lbl">NEET Best</span></div>
+            <div class="fe2-rank-box"><b translate="no">98.2</b><br><span class="fe2-rank-lbl">CET %ile</span></div>
+            <div class="fe2-rank-box"><b translate="no">96.4%</b><br><span class="fe2-rank-lbl">HSC Commerce</span></div>
+          </div>
+          <div class="fe2-grid">
+            <div class="fe2-card">
+              <span class="fe2-tag">+4 / -1 MOCKS</span>
+              <h3>JEE Sankalp Rankers</h3>
+              <p>11–12 PCM • ₹3,999 • 2 free demos • hostel-safe 240p replays.</p>
+            </div>
+            <div class="fe2-card">
+              <span class="fe2-tag">NTA ARENA</span>
+              <h3>NEET Shaurya Medical</h3>
+              <p>11–12 PCB • ₹3,499 • 720-mark mocks • NCERT masterclass.</p>
+            </div>
+            <div class="fe2-card">
+              <span class="fe2-tag">20 FULL MOCKS</span>
+              <h3>MHT-CET Toppers Crash</h3>
+              <p>PCM/PCB • ₹1,999 • Math (+2/0) strategy • State Board PYQ.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // FRONTEND 3: Junior Playground Template
+    function renderFE3() {
+      return `
+        <style>
+          .fe3-wrap { background: #fff8e8; color: #21312e; font-family: 'Baloo 2', system-ui, sans-serif; padding: 30px 20px; min-height: 800px; }
+          .fe3-nav { background: #123332; color: #fff; border-radius: 20px; max-width: 1100px; margin: 0 auto 24px; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
+          .fe3-logo { font-size: 1.3rem; font-weight: 800; }
+          .fe3-logo i { background: #ffd23f; color: #123332; padding: 2px 8px; border-radius: 8px; font-style: normal; }
+          .fe3-hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; max-width: 1100px; margin: 0 auto 30px; }
+          .fe3-bubble { background: #fff; border: 3px solid #123332; border-radius: 26px; padding: 28px; box-shadow: 8px 8px 0 #ffd23f; }
+          .fe3-bubble h1 { font-size: 2.8rem; line-height: 1.1; margin-bottom: 12px; }
+          .fe3-bubble h1 span { background: #7bf1d3; border: 2px solid #123332; border-radius: 12px; padding: 0 10px; display: inline-block; transform: rotate(-1.5deg); }
+          .fe3-tiles { display: flex; flex-direction: column; gap: 12px; }
+          .fe3-tile { border: 3px solid #123332; border-radius: 20px; padding: 16px; font-weight: 800; }
+          .fe3-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+          .fe3-card { background: #fff; border: 3px solid #123332; border-radius: 20px; padding: 18px; box-shadow: 6px 6px 0 #123332; }
+          .fe3-sticker { background: #123332; color: #ffd23f; border-radius: 999px; padding: 3px 10px; font-size: 0.72rem; font-weight: 800; display: inline-block; margin-bottom: 8px; }
+        </style>
+        <div class="fe3-wrap">
+          <div class="fe3-nav">
+            <div class="fe3-logo">YES <i>Junior</i> Panvel</div>
+            <button style="background:#ffd23f; color:#123332; border:2px solid #123332; font-weight:800; padding:8px 16px; border-radius:999px; cursor:pointer;">Book Free Trial</button>
+          </div>
+          <div class="fe3-hero">
+            <div class="fe3-bubble">
+              <h1>School is fun when <span>concepts click!</span></h1>
+              <p style="font-size:1.1rem; line-height:1.5;">YES Classes Junior — 8th, 9th, 10th Science • Maths • English • SST. Small batches in Panvel, big smiles, parent updates every Sunday.</p>
+            </div>
+            <div class="fe3-tiles">
+              <div class="fe3-tile" style="background:#ff7d6b; color:#fff;">240p village-proof videos + offline notes</div>
+              <div class="fe3-tile" style="background:#7bf1d3;">Doubt solved in Marathi voice notes by faculty</div>
+              <div class="fe3-tile" style="background:#d9c7ff;">Parents get weekly progress report on WhatsApp</div>
+            </div>
+          </div>
+          <h2 style="max-width:1100px; margin:0 auto 16px;">6 Junior Batches — Pick your Class</h2>
+          <div class="fe3-grid">
+            <div class="fe3-card">
+              <span class="fe3-sticker">8TH EXPLORERS</span>
+              <h3>Science + Maths Joy Batch</h3>
+              <p>Experiments, mental maths, Olympiad puzzles. No fear, only curiosity.</p>
+            </div>
+            <div class="fe3-card">
+              <span class="fe3-sticker">9TH BRIDGE</span>
+              <h3>Foundation + Board Strong</h3>
+              <p>Physics • Chem • Bio • Maths with diagrams-first notes & worksheets.</p>
+            </div>
+            <div class="fe3-card">
+              <span class="fe3-sticker">10TH SSC STARS</span>
+              <h3>Board 95% Mission</h3>
+              <p>Prelims, PYQs, writing practice + early JEE/NEET taste.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // FRONTEND 4: The Panvel Scholar Broadsheet Template
+    function renderFE4() {
+      return `
+        <style>
+          .fe4-wrap { background: #fdfcf8; color: #1a1a1a; font-family: 'Newsreader', Georgia, serif; padding: 30px 20px; min-height: 800px; }
+          .fe4-mast { border-bottom: 3px double #1a1a1a; text-align: center; max-width: 1100px; margin: 0 auto 24px; padding-bottom: 12px; }
+          .fe4-mast small { font-family: system-ui; letter-spacing: 0.2em; font-size: 0.7rem; font-weight: 700; }
+          .fe4-mast h1 { font-size: 3.5rem; margin: 4px 0; font-weight: 900; }
+          .fe4-rule { border-top: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a; display: flex; justify-content: space-between; font-family: system-ui; font-size: 0.75rem; padding: 4px 0; margin-top: 6px; }
+          .fe4-body { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+          .fe4-lead { font-size: 1.3rem; line-height: 1.5; margin-bottom: 16px; }
+          .fe4-cols { column-count: 2; column-gap: 20px; column-rule: 1px solid #ddd; font-size: 0.95rem; line-height: 1.6; }
+          .fe4-table { width: 100%; border-collapse: collapse; font-family: system-ui; font-size: 0.85rem; margin-top: 20px; }
+          .fe4-table th, .fe4-table td { border: 1px solid #1a1a1a; padding: 8px 10px; text-align: left; }
+          .fe4-table th { background: #1a1a1a; color: #fff; }
+          .fe4-box { border: 1px solid #1a1a1a; padding: 14px; margin-bottom: 14px; }
+        </style>
+        <div class="fe4-wrap">
+          <div class="fe4-mast">
+            <small>YES CLASSES PANVEL • FOUNDED ON TRUST • VOL. 2026</small>
+            <h1>The Panvel Scholar</h1>
+            <div class="fe4-rule">
+              <span>JEE • NEET • MHT-CET • HSC • SSC</span>
+              <span>Admissions: 2 Free Demo Lectures</span>
+              <span>Panvel, Raigad, Maharashtra</span>
+            </div>
+          </div>
+          <div class="fe4-body">
+            <div>
+              <p class="fe4-lead">Commerce & State Boards need calm academic rigor. Full HSC Accountancy ledgers, Economics diagrams, and OCM case studies — taught entry by entry.</p>
+              <div class="fe4-cols">
+                <p>YES Classes Panvel publishes its board preparation methodology openly: every 12th Commerce chapter concludes with a prelim, every Science chapter concludes with a CET drill. Attendance is verified, assignments are audited, parents are personally updated.</p>
+                <p>JEE and NEET aspirants prepare in dedicated Panvel classroom labs. Morning theory, evening MCQ arena, and Sunday full-syllabus mock simulations. Doubts are routed to real faculty whiteboards, not automated dead-ends.</p>
+              </div>
+              <h3 style="margin-top:20px; font-family:Georgia, serif;">Official Fee Register, 2026 Session</h3>
+              <table class="fe4-table">
+                <thead><tr><th>Batch (2026)</th><th>Stream</th><th>Fee</th><th>Demo Access</th></tr></thead>
+                <tbody>
+                  <tr><td>JEE Sankalp Rankers</td><td>PCM</td><td>₹3,999</td><td>2 Free Lectures</td></tr>
+                  <tr><td>NEET Shaurya Medical</td><td>PCB</td><td>₹3,499</td><td>2 Free Lectures</td></tr>
+                  <tr><td>MHT-CET Toppers Crash</td><td>PCM/PCB</td><td>₹1,999</td><td>2 Free Lectures</td></tr>
+                  <tr><td>HSC Commerce Board Toppers</td><td>Accounts/Eco/OCM</td><td>₹1,799</td><td>2 Free Lectures</td></tr>
+                  <tr><td>SSC Star 10th Batch</td><td>Sci/Maths</td><td>₹1,299</td><td>2 Free Lectures</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="border-left:1px solid #1a1a1a; padding-left:20px;">
+              <div class="fe4-box">
+                <h4 style="margin-bottom:6px;">Student Portal</h4>
+                <p style="font-family:system-ui; font-size:0.85rem;">HLS lectures with moving watermark, canvas notes sandbox, CBT percentile.</p>
+              </div>
+              <div class="fe4-box">
+                <h4 style="margin-bottom:6px;">Teacher Studio</h4>
+                <p style="font-family:system-ui; font-size:0.85rem;">Lecture upload → HLS transcoding, stylus whiteboard + Marathi audio response desk.</p>
+              </div>
+              <div class="fe4-box">
+                <h4 style="margin-bottom:6px;">Admin Control Hub</h4>
+                <p style="font-family:system-ui; font-size:0.85rem;">Watch-time telemetry, session kill-switch, Razorpay & GST (SAC 999293) invoicing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // FRONTEND 5: Campus SaaS OS Template
+    function renderFE5() {
+      return `
+        <style>
+          .fe5-wrap { background: #f8fafc; color: #0f172a; font-family: 'Inter', system-ui, sans-serif; padding: 30px 20px; min-height: 800px; }
+          .fe5-nav { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; max-width: 1100px; margin: 0 auto 24px; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+          .fe5-logo { font-weight: 800; font-size: 1.1rem; }
+          .fe5-logo span { color: #059669; }
+          .fe5-hero { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 32px; max-width: 1100px; margin: 0 auto 24px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; }
+          .fe5-hero h1 { font-size: 2.3rem; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 12px; }
+          .fe5-panel { background: #0f172a; color: #fff; border-radius: 16px; padding: 20px; }
+          .fe5-check { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; margin-top: 8px; color: #334155; }
+          .fe5-check i { background: #d1fae5; color: #059669; border-radius: 50%; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-weight: 900; font-size: 0.75rem; }
+          .fe5-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 1100px; margin: 0 auto 24px; }
+          .fe5-tab-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; }
+          .fe5-pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; max-width: 1100px; margin: 0 auto; }
+          .fe5-price-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; }
+          .fe5-price-card.feat { border: 2px solid #059669; }
+          .fe5-btn { background: #059669; color: #fff; border: 0; padding: 9px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+        </style>
+        <div class="fe5-wrap">
+          <div class="fe5-nav">
+            <div class="fe5-logo">YES Classes <span>Panvel OS</span></div>
+            <div style="display:flex; gap:10px;">
+              <button style="background:#fff; border:1px solid #cbd5e1; padding:8px 14px; border-radius:8px; font-weight:600; cursor:pointer;">Sign In</button>
+              <button class="fe5-btn">View Batches</button>
+            </div>
+          </div>
+          <div class="fe5-hero">
+            <div>
+              <h1>Run your coaching on one dashboard.</h1>
+              <p style="color:#475569; line-height:1.5; margin-bottom:16px;">YES Classes Panvel MVP — Student, Teacher, Admin in a single Next.js + Node.js + PostgreSQL system. JEE, NEET, MHT-CET, 8th–12th Science & Commerce.</p>
+              <div class="fe5-check"><i>✓</i> 2 free demos per batch before paywall</div>
+              <div class="fe5-check"><i>✓</i> Single-device login + moving watermark protection</div>
+              <div class="fe5-check"><i>✓</i> CBT mocks: JEE +4/-1, CET +2/0, Commerce +1/0</div>
+            </div>
+            <div class="fe5-panel">
+              <h3 style="margin-bottom:12px;">Live System Telemetry</h3>
+              <ul style="list-style:none; padding:0; font-size:0.9rem; line-height:1.8; color:#cbd5e1;">
+                <li>🟢 528 students streaming now (38% on 240p)</li>
+                <li>⚡ 5 doubts escalated • avg SLA 34 min</li>
+                <li>🔒 Redis single-device active session lock enabled</li>
+                <li>🧾 Razorpay + GST invoices reconciled</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fe5-tabs">
+            <div class="fe5-tab-card">
+              <h3 style="color:#059669; margin-bottom:6px;">Student Portal</h3>
+              <p style="font-size:0.85rem; color:#64748b;">HLS lectures, canvas notes, AI doubt desk, percentile analytics.</p>
+            </div>
+            <div class="fe5-tab-card">
+              <h3 style="color:#059669; margin-bottom:6px;">Teacher Studio</h3>
+              <p style="font-size:0.85rem; color:#64748b;">Upload → transcode, DPP builder, whiteboard + voice solutions.</p>
+            </div>
+            <div class="fe5-tab-card">
+              <h3 style="color:#059669; margin-bottom:6px;">Admin Operations</h3>
+              <p style="font-size:0.85rem; color:#64748b;">Batches, installments, telemetry, anti-piracy kill-switch.</p>
+            </div>
+          </div>
+          <div class="fe5-pricing">
+            <div class="fe5-price-card">
+              <h4>JEE Main & Advanced</h4>
+              <div style="font-size:1.4rem; font-weight:800; margin:8px 0;">₹3,999</div>
+              <p style="font-size:0.85rem; color:#64748b;">Complete theory + NTA mock arena.</p>
+            </div>
+            <div class="fe5-price-card feat">
+              <span style="background:#d1fae5; color:#059669; padding:2px 8px; border-radius:999px; font-size:0.7rem; font-weight:800;">POPULAR</span>
+              <h4 style="margin-top:6px;">MHT-CET Toppers Crash</h4>
+              <div style="font-size:1.4rem; font-weight:800; margin:8px 0;">₹1,999</div>
+              <p style="font-size:0.85rem; color:#64748b;">PCM/PCB + 20 full mocks + 2 free demos.</p>
+            </div>
+            <div class="fe5-price-card">
+              <h4>12th Commerce Board</h4>
+              <div style="font-size:1.4rem; font-weight:800; margin:8px 0;">₹1,799</div>
+              <p style="font-size:0.85rem; color:#64748b;">Accounts, Economics, OCM, SP & Ledgers.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --------------------------------------------------------------------------
+    // FE1–FE5 SHARED THEME SYSTEM — every screen re-skinned per variant taste.
+    // Landing pages keep their bespoke templates (renderFE1..FE5); the 11 portal
+    // screens below are rendered generically from these theme tokens so each
+    // variant keeps its own palette, type, radius and texture.
+    // --------------------------------------------------------------------------
+    const VARIANT_THEMES = {
+      fe1: { label: 'MODERN GRADIENT • PORT 3001', font: "'Plus Jakarta Sans',system-ui,sans-serif",
+        pageBg: 'radial-gradient(1100px 500px at 15% -5%, #ddd0ff 0%, transparent 60%), radial-gradient(900px 480px at 95% 0%, #ffd9ec 0%, transparent 55%), #f6f5ff',
+        ink: '#17122e', muted: '#5f5a7d', card: '#ffffff', cardBd: '#e7e4fb', radius: '20px', shadow: '0 4px 20px rgba(91,61,245,0.06)',
+        btn: 'linear-gradient(90deg, #5b3df5, #9333ea)', btnTx: '#ffffff', ghostBd: '#e7e4fb', ghostTx: '#17122e',
+        badgeBg: '#ede9fe', badgeTx: '#5b3df5', panel: 'linear-gradient(135deg, #1d1445 0%, #4c1d95 60%, #7c3aed 100%)', panelBd: 'transparent', panelTx: '#ffffff',
+        inputBg: '#ffffff', inputBd: '#e7e4fb', inputTx: '#17122e', thBg: '#5b3df5', thTx: '#ffffff', board: '#1d1445', back: '#5b3df5',
+        night: { pageBg: 'radial-gradient(1100px 500px at 15% -5%, #2A2358 0%, transparent 60%), radial-gradient(900px 480px at 95% 0%, #4A2B5E 0%, transparent 55%), #14112B',
+          ink: '#EDEBFF', muted: '#A79FD6', card: '#221D45', cardBd: '#3D3670', shadow: 'none',
+          badgeBg: '#342D6B', badgeTx: '#C9C2FF', panel: 'linear-gradient(135deg, #120E2E 0%, #2E1658 60%, #4C1D95 100%)',
+          inputBg: '#221D45', inputBd: '#3D3670', inputTx: '#EDEBFF', thBg: '#6D5EF0', thTx: '#ffffff', board: '#17122E', back: '#B7AEFF', ghostTx: '#EDEBFF' } },
+      fe2: { label: 'DARK TOPPERS • PORT 3002', font: 'Georgia, serif',
+        pageBg: '#faf8f5', ink: '#1c1917', muted: '#78716c', card: '#ffffff', cardBd: '1px solid #e7e5e4', radius: '16px', shadow: '0 4px 16px rgba(0,0,0,0.04)',
+        btn: '#d97706', btnTx: '#ffffff', ghostBd: '1px solid #d6d3d1', ghostTx: '#1c1917',
+        badgeBg: 'rgba(217,119,6,0.1)', badgeTx: '#b45309', panel: '#1c1917', panelBd: '#1c1917', panelTx: '#faf8f5',
+        inputBg: '#ffffff', inputBd: '1px solid #d6d3d1', inputTx: '#1c1917', thBg: '#f5f5f4', thTx: '#b45309', board: '#1c1917', back: '#b45309',
+        night: { pageBg: '#0a0a0c', ink: '#f5f1e6', muted: '#a9a49a', card: '#131316', cardBd: '1px solid #26262b', shadow: 'none',
+          btn: '#f5b301', btnTx: '#111111', ghostBd: '1px solid #3a3a42', ghostTx: '#f5f1e6',
+          badgeBg: 'transparent', badgeTx: '#f5b301', panel: '#000000', panelBd: '#26262b', panelTx: '#f5f1e6',
+          inputBg: '#1a1a1f', inputBd: '1px solid #2b2b31', inputTx: '#f5f1e6', thBg: '#1c1c21', thTx: '#f5b301', board: '#0b0c16', back: '#f5b301', ghostTx: '#f5f1e6' } },
+      fe3: { label: 'JUNIOR PLAYGROUND • PORT 3003', font: "'Baloo 2',system-ui,sans-serif",
+        pageBg: '#fff8e8', ink: '#21312e', muted: '#5b6e6a', card: '#ffffff', cardBd: '3px solid #123332', radius: '20px', shadow: '6px 6px 0 #123332',
+        btn: '#ffd23f', btnTx: '#123332', ghostBd: '3px solid #123332', ghostTx: '#123332',
+        badgeBg: '#123332', badgeTx: '#ffd23f', panel: '#123332', panelBd: '#123332', panelTx: '#ffffff',
+        inputBg: '#ffffff', inputBd: '3px solid #123332', inputTx: '#21312e', thBg: '#123332', thTx: '#ffd23f', board: '#123332', back: '#123332',
+        night: { pageBg: '#10201E', ink: '#FFF3D6', muted: '#C9BFA8', card: '#1A322E', cardBd: '3px solid #FFD23F', shadow: '6px 6px 0 rgba(255,210,63,0.35)',
+          badgeBg: '#FFD23F', badgeTx: '#123332', panel: '#0B1A18', panelBd: '#0B1A18', panelTx: '#FFF3D6',
+          inputBg: '#1A322E', inputBd: '3px solid #FFD23F', inputTx: '#FFF3D6', thBg: '#FFD23F', thTx: '#123332', board: '#0B1A18', back: '#FFD23F', ghostTx: '#FFF3D6' } },
+      fe4: { label: 'PANVEL SCHOLAR • PORT 3004', font: "'Newsreader',Georgia,serif",
+        pageBg: '#fdfcf8', ink: '#1a1a1a', muted: '#5c5c5c', card: '#ffffff', cardBd: '1px solid #1a1a1a', radius: '2px', shadow: 'none',
+        btn: '#1a1a1a', btnTx: '#fdfcf8', ghostBd: '1px solid #1a1a1a', ghostTx: '#1a1a1a',
+        badgeBg: 'transparent', badgeTx: '#1a1a1a', panel: '#111111', panelBd: '#111111', panelTx: '#f5f1e6',
+        inputBg: '#ffffff', inputBd: '1px solid #1a1a1a', inputTx: '#1a1a1a', thBg: '#1a1a1a', thTx: '#ffffff', board: '#141414', back: '#1a1a1a',
+        night: { pageBg: '#141311', ink: '#F2EDDF', muted: '#A8A294', card: '#1C1A16', cardBd: '1px solid #F2EDDF',
+          badgeTx: '#F2EDDF', panel: '#000000', panelBd: '#000000', panelTx: '#F2EDDF',
+          inputBg: '#1C1A16', inputBd: '1px solid #F2EDDF', inputTx: '#F2EDDF', thBg: '#F2EDDF', thTx: '#141311', board: '#0D0C0A', back: '#F2EDDF', ghostTx: '#F2EDDF' } },
+      fe5: { label: 'CAMPUS SAAS • PORT 3005', font: "'Inter',system-ui,sans-serif",
+        pageBg: '#f8fafc', ink: '#0f172a', muted: '#64748b', card: '#ffffff', cardBd: '#e2e8f0', radius: '14px', shadow: '0 1px 3px rgba(15,23,42,0.06)',
+        btn: '#059669', btnTx: '#ffffff', ghostBd: '#cbd5e1', ghostTx: '#0f172a',
+        badgeBg: '#d1fae5', badgeTx: '#059669', panel: '#0f172a', panelBd: '#0f172a', panelTx: '#ffffff',
+        inputBg: '#ffffff', inputBd: '#cbd5e1', inputTx: '#0f172a', thBg: '#f1f5f9', thTx: '#475569', board: '#0f172a', back: '#059669',
+        night: { pageBg: '#020617', ink: '#F1F5F9', muted: '#94A3B8', card: '#0F172A', cardBd: '#1E293B',
+          badgeBg: '#064E3B', badgeTx: '#6EE7B7', panel: '#020617', panelBd: '#1E293B', panelTx: '#F1F5F9',
+          inputBg: '#0F172A', inputBd: '#334155', inputTx: '#F1F5F9', thBg: '#1E293B', thTx: '#CBD5E1', board: '#020617', back: '#34D399', ghostTx: '#F1F5F9' } }
+    };
+
+    function vBack(t) {
+      return '<button onclick="switchScreen(\'landing\')" style="background:transparent;border:0;color:' + t.back + ';font-weight:700;cursor:pointer;margin-bottom:10px;">← Back to Landing</button>';
+    }
+    function vKicker(t, text) {
+      return '<div style="font-size:0.72rem;font-weight:800;letter-spacing:0.14em;color:' + t.back + ';margin-bottom:6px;">' + text + ' • ' + t.label + '</div>';
+    }
+    function vBtn(t, label, onclick) {
+      return '<button onclick="' + onclick + '" style="background:' + t.btn + ';color:' + t.btnTx + ';border:0;padding:10px 20px;border-radius:' + t.radius + ';font-weight:800;cursor:pointer;">' + label + '</button>';
+    }
+    function vGhost(t, label, onclick) {
+      return '<button onclick="' + onclick + '" style="background:transparent;color:' + t.ghostTx + ';border:' + t.ghostBd + ';padding:10px 20px;border-radius:' + t.radius + ';font-weight:700;cursor:pointer;">' + label + '</button>';
+    }
+    function vCard(t, inner) {
+      return '<div style="background:' + t.card + ';border:' + t.cardBd + ';border-radius:' + t.radius + ';box-shadow:' + t.shadow + ';padding:20px;">' + inner + '</div>';
+    }
+    function vBadge(t, text) {
+      return '<span style="background:' + t.badgeBg + ';color:' + t.badgeTx + ';font-size:0.72rem;font-weight:800;padding:3px 10px;border-radius:999px;">' + text + '</span>';
+    }
+    function vShell(t, kicker, title, sub, body) {
+      return '<div style="background:' + t.pageBg + ';color:' + t.ink + ';font-family:' + t.font + ';padding:28px 22px;min-height:800px;">'
+        + '<div style="max-width:1100px;margin:0 auto;">' + vBack(t) + vKicker(t, kicker)
+        + '<h2 style="font-size:1.5rem;margin:0 0 6px;">' + title + '</h2>'
+        + (sub ? '<p style="color:' + t.muted + ';font-size:0.9rem;margin-bottom:20px;">' + sub + '</p>' : '')
+        + body + '</div></div>';
+    }
+    function vInput(t, extra) {
+      return 'background:' + t.inputBg + ';color:' + t.inputTx + ';border:' + t.inputBd + ';padding:10px 12px;border-radius:8px;font-size:0.9rem;' + (extra || '');
+    }
+
+    // ---- Variant Student Dashboard ----
+    function vStudentDash(t) {
+      const quick = [
+        ['📹', 'Lecture Classroom', '240p Konkan mode + moving watermark', 'drm-video'],
+        ['📄', 'Secure Notes', 'Canvas sandbox • Formula sheets', 'notes-sandbox'],
+        ['🤖', 'AI Doubt Desk', 'Balbharati citation + teacher escalation', 'ai-doubts'],
+        ['🏆', 'CBT Mock Arena', 'CET +2/0, JEE +4/-1, percentile', 'cbt-exam']
+      ].map(q => '<button onclick="switchScreen(\'' + q[3] + '\')" style="font:inherit;color:inherit;text-align:left;width:100%;background:' + t.card + ';border:' + t.cardBd + ';border-radius:' + t.radius + ';box-shadow:' + t.shadow + ';padding:18px;cursor:pointer;">'
+        + '<div aria-hidden="true" style="font-size:1.5rem;">' + q[0] + '</div><h3 style="margin:8px 0 4px;font-size:1rem;">' + q[1] + '</h3>'
+        + '<p style="font-size:0.82rem;color:' + t.muted + ';">' + q[2] + '</p></div>').join('');
+      return vShell(t, 'STUDENT DASHBOARD', 'Welcome back, Aryan Shinde!',
+        'Class 12th HSC Science + MHT-CET 2026 • Panvel Branch',
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">' + quick + '</div>'
+        + '<div style="margin-top:16px;">' + vCard(t, vBadge(t, 'TARGET 2026')
+        + '<h3 style="margin:8px 0 4px;">MHT-CET २०२६ संकल्प विजय क्रॅश कोर्स (PCM/PCB)</h3>'
+        + '<p style="font-size:0.85rem;color:' + t.muted + ';">Prof. Anant Kulkarni • Prof. Mandar Joshi • Dr. Suhas Kadam</p>'
+        + '<div style="margin-top:10px;background:rgba(127,127,127,0.25);height:8px;border-radius:999px;overflow:hidden;"><div style="width:68%;height:100%;background:' + t.back + ';"></div></div>'
+        + '<div style="font-size:0.78rem;margin-top:6px;">68% syllabus completed • 🔥 14-day streak • 🛡️ 1 device active</div>'
+        + '<div style="margin-top:12px;">' + vBtn(t, 'Resume Lecture →', 'switchScreen(\'drm-video\')') + '</div>') + '</div>');
+    }
+
+    // ---- Variant DRM Video ----
+    function vDRMVideo(t) {
+      return vShell(t, 'LECTURE CLASSROOM', 'Rotational Dynamics — Moment of Inertia',
+        'Physics • MHT-CET + JEE • 62 min • FREE DEMO',
+        '<div style="position:relative;background:' + t.panel + ';color:' + t.panelTx + ';border:' + t.panelBd + ';border-radius:' + t.radius + ';min-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden;">'
+        + '<div style="text-align:center;"><div style="font-size:2.6rem;">🎥</div>'
+        + '<div style="font-weight:800;">Prof. Anant Kulkarni • Theory & Derivations</div>'
+        + '<div style="font-size:0.85rem;opacity:0.8;">Theorem of Parallel Axes: I₀ = Ic + M·h²</div></div>'
+        + '<div id="dynamicWatermark" style="position:absolute;top:20%;left:20%;background:rgba(0,0,0,0.4);border:1px dashed rgba(255,255,255,0.35);color:rgba(255,255,255,0.55);font-size:0.78rem;font-weight:800;padding:6px 12px;border-radius:6px;pointer-events:none;transition:top 0.8s,left 0.8s;">Aryan Shinde | 98****3456 | YES Panvel</div>'
+        + '<div style="position:absolute;bottom:0;left:0;right:0;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.45);">'
+        + '<span style="font-size:0.85rem;font-variant-numeric:tabular-nums;">14:32 / 62:10</span>'
+        + '<span style="display:flex;gap:8px;"><label style="font-size:0.75rem;">Quality <select style="' + vInput(t, 'padding:4px 8px;font-size:0.78rem;') + '"><option>240p Konkan</option><option>480p</option><option>720p</option><option>1080p</option></select></label>'
+        + '<label style="font-size:0.75rem;">Speed <select style="' + vInput(t, 'padding:4px 8px;font-size:0.78rem;') + '"><option>1.0x</option><option>1.5x</option><option>2.0x</option></select></label></span>'
+        + '</div></div>'
+        + '<div style="display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:14px;">'
+        + vCard(t, '<h3 style="margin:0 0 10px;font-size:1rem;">Chapters</h3><p style="font-size:0.85rem;">00:00 Angular Momentum • 14:32 Parallel Axes Proof • 38:40 CET/JEE PYQs</p>')
+        + vCard(t, '<h3 style="margin:0 0 10px;font-size:1rem;">Study Kit</h3><div style="display:flex;gap:8px;flex-wrap:wrap;">' + vBtn(t, '📄 Notes', 'switchScreen(\'notes-sandbox\')') + vGhost(t, '📝 DPP', 'switchScreen(\'cbt-exam\')') + '</div>') + '</div>');
+    }
+
+    // ---- Variant Notes Sandbox ----
+    function vNotes(t) {
+      return vShell(t, 'SECURE NOTES', 'Rotational Dynamics — Formula Sheet (Page 1 of 18)',
+        'Canvas sandbox • download / print suppressed • watermarked',
+        vCard(t, '<div style="position:relative;">'
+        + '<div style="position:absolute;top:38%;left:24%;transform:rotate(-25deg);color:rgba(127,127,127,0.18);font-weight:900;font-size:1.4rem;pointer-events:none;">Aryan Shinde • YES Panvel</div>'
+        + '<h3 style="margin-top:0;">1. Theorem of Parallel Axes (समांतर अक्ष प्रमेय)</h3>'
+        + '<p style="line-height:1.6;">I₀ of a body about any axis = Ic about a parallel axis through the centre of mass + M·h².</p>'
+        + '<div style="text-align:center;font-weight:800;font-size:1.1rem;padding:12px;border:' + t.cardBd + ';border-radius:' + t.radius + ';margin:12px 0;">I₀ = Ic + M · h²</div>'
+        + '<h3>2. Standard Moments of Inertia</h3>'
+        + '<table style="width:100%;border-collapse:collapse;font-size:0.85rem;font-variant-numeric:tabular-nums;"><thead><tr><th scope="col" style="background:' + t.thBg + ';color:' + t.thTx + ';padding:8px;border:' + t.cardBd + ';text-align:left;">Body</th><th scope="col" style="background:' + t.thBg + ';color:' + t.thTx + ';padding:8px;border:' + t.cardBd + ';text-align:left;">Axis</th><th scope="col" style="background:' + t.thBg + ';color:' + t.thTx + ';padding:8px;border:' + t.cardBd + ';text-align:left;">Formula</th></tr></thead>'
+        + '<tbody><tr><td style="padding:8px;border:' + t.cardBd + ';">Thin ring</td><td style="padding:8px;border:' + t.cardBd + ';">Centre</td><td style="padding:8px;border:' + t.cardBd + ';">MR²</td></tr>'
+        + '<tr><td style="padding:8px;border:' + t.cardBd + ';">Solid disc</td><td style="padding:8px;border:' + t.cardBd + ';">Centre</td><td style="padding:8px;border:' + t.cardBd + ';">½MR²</td></tr>'
+        + '<tr><td style="padding:8px;border:' + t.cardBd + ';">Solid sphere</td><td style="padding:8px;border:' + t.cardBd + ';">Diameter</td><td style="padding:8px;border:' + t.cardBd + ';">⅖MR²</td></tr></tbody></table></div>'));
+    }
+
+    // ---- Variant AI Doubt Desk ----
+    function vDoubts(t) {
+      return vShell(t, 'AI DOUBT DESK', 'Ask a doubt — शंका विचारा',
+        'Balbharati/NCERT RAG • 1-click teacher escalation',
+        vCard(t, '<h3 style="margin-top:0;">New question</h3>'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">'
+        + '<label style="font-size:0.82rem;">Subject <select id="doubtSubject" style="' + vInput(t, '') + '"><option>PHYSICS</option><option>CHEMISTRY</option><option>MATHEMATICS</option><option>BOOK_KEEPING_ACCOUNTANCY</option><option>ECONOMICS</option></select></label></div>'
+        + '<label for="doubtText" style="font-size:0.82rem;">Question (Marathi / English)</label>'
+        + '<textarea id="doubtText" name="doubt-text" rows="3" style="' + vInput(t, 'width:100%;margin:6px 0 12px;') + '">How is Goodwill treated at the time of retirement of a partner under AS-26?</textarea><br>'
+        + vBtn(t, 'Submit Doubt to AI →', 'handleDoubtSubmit()'))
+        + '<div style="margin-top:14px;">' + vCard(t, vBadge(t, '✓ AI MATCHED • 92% CONFIDENCE')
+        + '<h3 style="margin:8px 0;">Goodwill on Partner Retirement (AS-26)</h3>'
+        + '<p style="font-size:0.9rem;line-height:1.6;">Goodwill is recorded only on monetary consideration. The retiring partner\'s share is compensated by continuing partners in <b>Gaining Ratio</b>.</p>'
+        + '<p style="font-size:0.8rem;">📖 12th HSC Book-keeping, Ch.5, p.142</p>'
+        + vBtn(t, 'शिक्षकांना विचारा (Ask Teacher)', 'switchScreen(\'teacher-studio\')')) + '</div>');
+    }
+
+    // ---- Variant CBT Exam ----
+    function vCBT(t) {
+      const opts = ['y · sec(x) = tan(x) + c', 'y · cos(x) = sin(x) + c', 'y = sin(x) + c · cos(x)', 'y · tan(x) = sec(x) + c'];
+      const letters = ['A', 'B', 'C', 'D'];
+      const optHtml = opts.map((o, i) => '<label style="display:flex;gap:10px;align-items:center;padding:10px;border:' + t.cardBd + ';border-radius:' + t.radius + ';cursor:pointer;font-size:0.9rem;">'
+        + '<input type="radio" name="vopt"' + (i === 0 ? ' checked' : '') + '><span>(' + letters[i] + ') ' + o + '</span></label>').join('');
+      return vShell(t, 'CBT EXAM SIMULATOR', 'MHT-CET 2026 Mock #1 (PCM)',
+        'Maths +2/0 • Physics/Chem +1/0 • 90 min',
+        '<div style="display:grid;grid-template-columns:3fr 1fr;gap:14px;">'
+        + vCard(t, '<div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:10px;"><b>Q14/50 • Mathematics</b><span>+2.0 / 0</span></div>'
+        + '<p style="font-weight:700;">dy/dx + y·tan(x) = sec(x) — general solution?</p>'
+        + '<div style="display:flex;flex-direction:column;gap:8px;">' + optHtml + '</div>'
+        + '<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">' + vGhost(t, 'Mark for Review', 'void(0)') + vBtn(t, 'Save & Next →', 'void(0)') + '</div>')
+        + vCard(t, '<h3 style="margin-top:0;font-size:1rem;">Palette</h3>'
+        + '<p style="font-size:0.82rem;">🟢 Answered 22 • 🟠 Review 3 • ⚪ Unvisited 25</p>'
+        + '<p style="font-size:1.2rem;font-weight:900;font-variant-numeric:tabular-nums;">⏱ 74:28</p>'
+        + vBtn(t, 'SUBMIT TEST', 'void(0)')) + '</div>');
+    }
+
+    // ---- Variant Teacher Studio ----
+    function vTeacherStudio(t) {
+      const tickets = [
+        ['PHYSICS', 'Why does a hollow cylinder have higher M.I. than a solid one?', 'Aryan Shinde • 12th Sci • 15 min ago'],
+        ['ACCOUNTS', 'Goodwill journal entry in Gaining Ratio?', 'Siddhi More • 12th Comm • voice note']
+      ].map(q => vCard(t, vBadge(t, q[0]) + '<h3 style="margin:8px 0 4px;font-size:1rem;">' + q[1] + '</h3>'
+        + '<p style="font-size:0.82rem;color:' + t.muted + ';">' + q[2] + '</p>'
+        + '<div style="margin-top:10px;">' + vBtn(t, 'Solve on Whiteboard →', 'switchScreen(\'teacher-whiteboard\')') + '</div>')).join('');
+      return vShell(t, 'EDUCATOR STUDIO', 'Prof. Anant Kulkarni — शिक्षक स्टुडिओ',
+        'Senior Physics • YES Classes Panvel • 3,420 students • 3 escalated • SLA 34 min',
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">' + vBtn(t, '+ Upload Lecture', 'switchScreen(\'teacher-upload\')') + vGhost(t, '🎨 Whiteboard', 'switchScreen(\'teacher-whiteboard\')') + '</div>'
+        + '<h3 style="font-size:1.1rem;">Escalated doubts queue</h3>'
+        + '<div style="display:flex;flex-direction:column;gap:12px;">' + tickets + '</div>');
+    }
+
+    // ---- Variant Whiteboard (interactive canvas, shared engine) ----
+    function vWhiteboard(t) {
+      return vShell(t, 'STYLUS SOLVER', 'Faculty whiteboard — proof + voice note',
+        'Sketch the solution, record 45s audio, dispatch to student',
+        '<div style="background:' + t.card + ';border:' + t.cardBd + ';border-radius:' + t.radius + ';box-shadow:' + t.shadow + ';padding:14px;margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">'
+        + '<span style="font-size:0.8rem;color:' + t.muted + ';">Pen:</span>'
+        + '<button onclick="setPenColor(\'#ffffff\')" aria-label="White pen" style="width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid #888;cursor:pointer;"></button>'
+        + '<button onclick="setPenColor(\'#f59e0b\')" aria-label="Amber pen" style="width:24px;height:24px;border-radius:50%;background:#f59e0b;border:0;cursor:pointer;"></button>'
+        + '<button onclick="setPenColor(\'#10b981\')" aria-label="Green pen" style="width:24px;height:24px;border-radius:50%;background:#10b981;border:0;cursor:pointer;"></button>'
+        + '<button onclick="clearWhiteboard()" style="margin-left:auto;background:transparent;color:' + t.ghostTx + ';border:' + t.ghostBd + ';padding:6px 12px;border-radius:' + t.radius + ';cursor:pointer;">Clear</button>'
+        + vBtn(t, '✓ Dispatch to Student', 'void(0)') + '</div>'
+        + '<div style="background:' + t.board + ';border:' + t.cardBd + ';border-radius:' + t.radius + ';overflow-x:auto;">'
+        + '<canvas id="whiteboardCanvas" role="img" aria-label="Faculty whiteboard: step-by-step proof canvas. Draw with mouse, touch, or stylus; pen controls above are keyboard accessible." width="1060" height="480" style="display:block;cursor:crosshair;background:' + t.board + ';max-width:none;touch-action:none;user-select:none;-webkit-user-select:none;"></canvas></div>');
+    }
+
+    // ---- Variant Lecture Upload ----
+    function vUpload(t) {
+      return vShell(t, 'LECTURE UPLOAD', 'Upload & transcode hub',
+        'FFmpeg → 1080p / 720p / 480p / 240p Konkan • AES-128 HLS',
+        vCard(t, '<label style="font-size:0.85rem;">Batch <select style="' + vInput(t, 'width:100%;margin:6px 0 12px;') + '"><option>MHT-CET 2026 Toppers</option><option>JEE Sankalp Rankers</option><option>NEET Shaurya</option><option>12th Commerce + CA Pre</option></select></label><br>'
+        + '<label for="vTitle" style="font-size:0.85rem;">Lecture title</label>'
+        + '<input id="vTitle" name="lecture-title" autocomplete="off" type="text" value="Oscillations — SHM & Spring-Mass System" style="' + vInput(t, 'width:100%;margin:6px 0 12px;') + '"><br>'
+        + '<label style="font-size:0.85rem;display:flex;gap:8px;align-items:center;margin-bottom:12px;"><input type="checkbox" checked> Mark as 1 of 2 free demo lectures</label>'
+        + '<div style="border:2px dashed ' + t.back + ';border-radius:' + t.radius + ';padding:28px;text-align:center;margin-bottom:12px;">📁 Drop raw .mp4 here (up to 5GB)</div>'
+        + '<p style="font-size:0.8rem;color:' + t.muted + ';">✓ 240p Konkan ✓ 480p ✓ 720p ✓ 1080p • AES-128 active</p>'
+        + vBtn(t, 'Publish Encrypted Lecture →', 'void(0)')));
+    }
+
+    // ---- Variant Admin Telemetry ----
+    function vTelemetry(t) {
+      const metrics = [['CONCURRENT STREAMS', '528 Live', '38% on 240p Konkan'], ['SERVER CPU / MEM', '26% / 44%', 'PostgreSQL 16 OK'], ['DOUBT SLA', '34 min', 'Target < 60 min']]
+        .map(m => vCard(t, '<div style="font-size:0.72rem;color:' + t.muted + ';font-weight:800;">' + m[0] + '</div>'
+        + '<div style="font-size:1.8rem;font-weight:900;margin:4px 0;font-variant-numeric:tabular-nums;">' + m[1] + '</div>'
+        + '<div style="font-size:0.78rem;">' + m[2] + '</div>')).join('');
+      return vShell(t, 'ADMIN HUB', 'Operations & telemetry — प्रशासन',
+        'YES Classes Panvel • live monitor',
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px;">' + metrics + '</div>'
+        + vCard(t, '<h3 style="margin-top:0;">Active sessions (single-device)</h3>'
+        + '<table style="width:100%;border-collapse:collapse;font-size:0.85rem;text-align:left;font-variant-numeric:tabular-nums;"><thead><tr>'
+        + '<th scope="col" style="background:' + t.thBg + ';color:' + t.thTx + ';padding:8px;">Student</th>'
+        + '<th scope="col" style="background:' + t.thBg + ';color:' + t.thTx + ';padding:8px;">Activity</th>'
+        + '<th scope="col" style="background:' + t.thBg + ';color:' + t.thTx + ';padding:8px;">IP / Device</th>'
+        + '<th scope="col" style="background:' + t.thBg + ';color:' + t.thTx + ';padding:8px;">Action</th></tr></thead><tbody>'
+        + '<tr><td style="padding:8px;border-top:' + t.cardBd + ';">Aryan Shinde</td><td style="padding:8px;border-top:' + t.cardBd + ';">Physics lecture</td><td style="padding:8px;border-top:' + t.cardBd + ';" translate="no">103.21.54.12</td><td style="padding:8px;border-top:' + t.cardBd + ';"><button onclick="void(0)" style="background:#dc2626;color:#fff;border:0;padding:4px 10px;border-radius:6px;cursor:pointer;">Terminate</button></td></tr>'
+        + '<tr><td style="padding:8px;border-top:' + t.cardBd + ';">Siddhi More</td><td style="padding:8px;border-top:' + t.cardBd + ';">Commerce mock</td><td style="padding:8px;border-top:' + t.cardBd + ';" translate="no">103.21.55.88</td><td style="padding:8px;border-top:' + t.cardBd + ';"><button onclick="void(0)" style="background:#dc2626;color:#fff;border:0;padding:4px 10px;border-radius:6px;cursor:pointer;">Terminate</button></td></tr>'
+        + '</tbody></table>'
+        + '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">' + vBtn(t, '🔍 Watermark Decoder', 'switchScreen(\'admin-forensics\')') + vGhost(t, '🧾 Batches & GST', 'switchScreen(\'admin-batches\')') + '</div>'));
+    }
+
+    // ---- Variant Watermark Forensics ----
+    function vForensics(t) {
+      return vShell(t, 'ANTI-PIRACY', 'Watermark forensic decoder',
+        'Enter leaked watermark digits / IP to identify the student',
+        vCard(t, '<label for="wmInput" style="font-size:0.85rem;">Leak string</label><br>'
+        + '<div style="display:flex;gap:8px;margin:8px 0;">'
+        + '<input id="wmInput" name="wm-query" autocomplete="off" spellcheck="false" type="text" value="98****3456 | 103.21.54.12" style="' + vInput(t, 'flex:1;') + '">'
+        + vBtn(t, 'Decode →', 'handleWatermarkDecode()') + '</div>')
+        + '<div style="margin-top:12px;">' + vCard(t, vBadge(t, '🚨 100% MATCH')
+        + '<h3 style="margin:8px 0;">Aryan Shinde</h3>'
+        + '<p style="font-size:0.85rem;" translate="no">+91 98201 23456 • Panvel Hub • MHT-CET 2026 • 103.21.54.12</p>') + '</div>');
+    }
+
+    // ---- Variant Batch Pricing & GST ----
+    function vBatches(t) {
+      return vShell(t, 'BATCH & FINANCE', 'Pricing, installments & GST invoices',
+        'SAC 999293 @ 18% • Razorpay / Cashfree',
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:14px;">'
+        + vCard(t, '<div style="font-size:0.72rem;color:' + t.muted + ';font-weight:800;">MONTHLY REVENUE</div><div style="font-size:1.8rem;font-weight:900;" translate="no">₹8,90,000</div>')
+        + vCard(t, '<div style="font-size:0.72rem;color:' + t.muted + ';font-weight:800;">GST COLLECTED (18%)</div><div style="font-size:1.8rem;font-weight:900;" translate="no">₹1,60,200</div>') + '</div>'
+        + vCard(t, '<h3 style="margin-top:0;">Recent invoices</h3>'
+        + '<table style="width:100%;border-collapse:collapse;font-size:0.85rem;text-align:left;font-variant-numeric:tabular-nums;"><thead><tr>'
+        + '<th scope="col" style="background:' + t.thBg + ';color:' + t.thTx + ';padding:8px;">Invoice</th>'
+        + '<th scope="col" style="background:' + t.thBg + ';color:' + t.thTx + ';padding:8px;">Student</th>'
+        + '<th scope="col" style="background:' + t.thBg + ';color:' + t.thTx + ';padding:8px;">Amount</th>'
+        + '<th scope="col" style="background:' + t.thBg + ';color:' + t.thTx + ';padding:8px;">Status</th></tr></thead><tbody>'
+        + '<tr><td style="padding:8px;border-top:' + t.cardBd + ';" translate="no">INV-YES-0891</td><td style="padding:8px;border-top:' + t.cardBd + ';">Aryan Shinde</td><td style="padding:8px;border-top:' + t.cardBd + ';" translate="no">₹1,999</td><td style="padding:8px;border-top:' + t.cardBd + ';">✓ PAID</td></tr>'
+        + '<tr><td style="padding:8px;border-top:' + t.cardBd + ';" translate="no">INV-YES-0892</td><td style="padding:8px;border-top:' + t.cardBd + ';">Rohan Deshmukh</td><td style="padding:8px;border-top:' + t.cardBd + ';" translate="no">₹1,799</td><td style="padding:8px;border-top:' + t.cardBd + ';">✓ PAID</td></tr>'
+        + '</tbody></table>'));
+    }
+
+    // ---- Variant dispatcher: any of the 12 screens in any taste ----
+    // T() resolves the day palette or the variant's night palette.
+    function T(feId) {
+      const t = VARIANT_THEMES[feId];
+      if (t && hubTheme === 'night' && t.night) return Object.assign({}, t, t.night);
+      return t;
+    }
+    function renderVariantScreen(feId, screenId) {
+      const t = T(feId);
+      if (!t) return '<p>Unknown frontend.</p>';
+      switch (screenId) {
+        case 'student-dash': return vStudentDash(t);
+        case 'drm-video': return vDRMVideo(t);
+        case 'notes-sandbox': return vNotes(t);
+        case 'ai-doubts': return vDoubts(t);
+        case 'cbt-exam': return vCBT(t);
+        case 'teacher-studio': return vTeacherStudio(t);
+        case 'teacher-whiteboard': return vWhiteboard(t);
+        case 'teacher-upload': return vUpload(t);
+        case 'admin-telemetry': return vTelemetry(t);
+        case 'admin-forensics': return vForensics(t);
+        case 'admin-batches': return vBatches(t);
+        default: return null;
+      }
+    }
+
+    // --------------------------------------------------------------------------
+    // FRONTEND 0 (MAIN PLATFORM): 12 INDIVIDUAL SCREENS
+    // --------------------------------------------------------------------------
+
+    // 1. Landing / Catalog Screen
+    function renderMainLanding() {
+      return `
+        <div style="background:var(--fe0-bg); color:var(--fe0-text); font-family:'Inter',sans-serif; padding:30px 24px; min-height:800px; transition:background-color 0.2s, color 0.2s;">
+          <div style="max-width:1160px; margin:0 auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:20px; border-bottom:1px solid var(--fe0-card-border);">
+              <div style="font-size:1.3rem; font-weight:900; color:var(--fe0-text);">YES <span style="color:#f59e0b;">CLASSES</span> PANVEL</div>
+              <div style="display:flex; gap:10px;">
+                <button onclick="switchScreen('student-dash')" style="background:var(--fe0-primary); color:#fff; border:0; padding:8px 16px; border-radius:8px; font-weight:700; cursor:pointer;">Student Portal</button>
+                <button onclick="switchScreen('teacher-studio')" style="background:var(--fe0-card-sub); color:var(--fe0-text); border:1px solid var(--fe0-card-border); padding:8px 16px; border-radius:8px; font-weight:700; cursor:pointer;">Teacher Studio</button>
+                <button onclick="switchScreen('admin-telemetry')" style="background:var(--fe0-card-sub); color:var(--fe0-text); border:1px solid var(--fe0-card-border); padding:8px 16px; border-radius:8px; font-weight:700; cursor:pointer;">Admin Hub</button>
+              </div>
+            </div>
+            <div style="margin:40px 0; text-align:center;">
+              <span style="background:rgba(245,158,11,0.15); color:#f59e0b; padding:4px 12px; border-radius:999px; font-size:0.8rem; font-weight:800;">PREMIER PANVEL COACHING PLATFORM</span>
+              <h1 style="font-size:2.8rem; margin:16px 0; font-weight:900; color:var(--fe0-text);">JEE, NEET, MHT-CET, 8th–12th Science & Commerce</h1>
+              <p style="color:var(--fe0-text-muted); max-width:640px; margin:0 auto 24px; font-size:1.05rem;">Hybrid Panvel classroom coaching + secure online platform. 2 Free Demo Lectures per batch, dynamic moving watermark protection, 240p Konkan low-bandwidth mode.</p>
+              <div style="display:flex; gap:12px; justify-content:center;">
+                <button onclick="switchScreen('drm-video')" style="background:#f59e0b; color:#000; border:0; padding:12px 24px; border-radius:999px; font-weight:800; cursor:pointer;">▶ Watch Free Demo Lecture</button>
+                <button onclick="switchScreen('cbt-exam')" style="background:var(--fe0-card-sub); color:var(--fe0-text); border:1px solid var(--fe0-card-border); padding:12px 24px; border-radius:999px; font-weight:800; cursor:pointer;">🏆 Take Mock CBT Exam</button>
+              </div>
+            </div>
+            <h2 style="margin:30px 0 16px; font-size:1.4rem; color:var(--fe0-text);">Featured 2026 Batches (YES Classes Panvel)</h2>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px;">
+              <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:16px; padding:22px; box-shadow:var(--fe0-card-shadow);">
+                <span style="background:#4338ca; color:#fff; padding:3px 8px; border-radius:6px; font-size:0.75rem; font-weight:700;">ENGINEERING</span>
+                <h3 style="margin:10px 0 6px; color:var(--fe0-text);">MHT-CET 2026 Target Toppers</h3>
+                <p style="color:var(--fe0-text-muted); font-size:0.85rem; line-height:1.5;">PCM & PCB crash course • +2/0 Math strategy • 20 full CBT mocks.</p>
+                <div translate="no" style="font-size:1.3rem; font-weight:800; margin:12px 0; color:var(--fe0-text); font-variant-numeric:tabular-nums;">₹1,999 <s style="color:var(--fe0-text-muted); font-size:0.9rem;">₹4,999</s></div>
+                <button onclick="switchScreen('drm-video')" style="width:100%; background:var(--fe0-primary); color:#fff; border:0; padding:10px; border-radius:8px; font-weight:700; cursor:pointer;">2 Free Demo Lectures</button>
+              </div>
+              <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:16px; padding:22px; box-shadow:var(--fe0-card-shadow);">
+                <span style="background:#059669; color:#fff; padding:3px 8px; border-radius:6px; font-size:0.75rem; font-weight:700;">COMMERCE</span>
+                <h3 style="margin:10px 0 6px; color:var(--fe0-text);">12th HSC Commerce Board & CA Pre</h3>
+                <p style="color:var(--fe0-text-muted); font-size:0.85rem; line-height:1.5;">Book-keeping & Accountancy ledgers • Economics • OCM • SP.</p>
+                <div translate="no" style="font-size:1.3rem; font-weight:800; margin:12px 0; color:var(--fe0-text); font-variant-numeric:tabular-nums;">₹1,799 <s style="color:var(--fe0-text-muted); font-size:0.9rem;">₹4,499</s></div>
+                <button onclick="switchScreen('notes-sandbox')" style="width:100%; background:var(--fe0-primary); color:#fff; border:0; padding:10px; border-radius:8px; font-weight:700; cursor:pointer;">View Ledger Notes</button>
+              </div>
+              <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:16px; padding:22px; box-shadow:var(--fe0-card-shadow);">
+                <span style="background:#b45309; color:#fff; padding:3px 8px; border-radius:6px; font-size:0.75rem; font-weight:700;">MEDICAL</span>
+                <h3 style="margin:10px 0 6px; color:var(--fe0-text);">NEET-UG 2026 Shaurya Medical</h3>
+                <p style="color:var(--fe0-text-muted); font-size:0.85rem; line-height:1.5;">Botany, Zoology, Physics & Chemistry • 720-mark NTA mock series.</p>
+                <div translate="no" style="font-size:1.3rem; font-weight:800; margin:12px 0; color:var(--fe0-text); font-variant-numeric:tabular-nums;">₹3,499 <s style="color:var(--fe0-text-muted); font-size:0.9rem;">₹8,999</s></div>
+                <button onclick="switchScreen('cbt-exam')" style="width:100%; background:var(--fe0-primary); color:#fff; border:0; padding:10px; border-radius:8px; font-weight:700; cursor:pointer;">CBT Simulator</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 2. Student Dashboard Screen
+    function renderStudentDashboard() {
+      return `
+        <div style="background:var(--fe0-bg); color:var(--fe0-text); font-family:'Inter',sans-serif; padding:28px 22px; min-height:800px; transition:background-color 0.2s, color 0.2s;">
+          <div style="max-width:1100px; margin:0 auto;">
+            <!-- Welcome Header -->
+            <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:18px; padding:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; box-shadow:var(--fe0-card-shadow);">
+              <div style="display:flex; align-items:center; gap:14px;">
+                <div style="width:52px; height:52px; border-radius:50%; background:linear-gradient(135deg, #6366f1, #a855f7); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.3rem; color:#fff;">A</div>
+                <div>
+                  <h2 style="font-size:1.3rem; margin-bottom:4px; color:var(--fe0-text);">Welcome back, Aryan Shinde! (विद्यार्थी कक्ष)</h2>
+                  <p style="font-size:0.85rem; color:var(--fe0-text-muted);">Class 12th HSC Science + MHT-CET 2026 • Panvel Branch, Navi Mumbai</p>
+                </div>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <div style="background:rgba(245,158,11,0.12); border:1px solid #f59e0b; padding:8px 14px; border-radius:10px; text-align:center;">
+                  <div style="font-size:0.7rem; color:#f59e0b; font-weight:800;">STUDY STREAK</div>
+                  <div style="font-size:1.2rem; font-weight:900; color:#f59e0b;">🔥 14 Days</div>
+                </div>
+                <div style="background:rgba(16,185,129,0.12); border:1px solid #10b981; padding:8px 14px; border-radius:10px; text-align:center;">
+                  <div style="font-size:0.7rem; color:#10b981; font-weight:800;">SESSION SECURITY</div>
+                  <div style="font-size:1.2rem; font-weight:900; color:#10b981;">🛡️ 1 Device Active</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Navigation Grid -->
+            <h3 style="margin:24px 0 14px; font-size:1.1rem; color:var(--fe0-text);">Quick Action Desk</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px;">
+              <button onclick="switchScreen('drm-video')" style="font:inherit;color:inherit;text-align:left;background:var(--fe0-card); border:1px solid var(--fe0-card-border); padding:18px; border-radius:14px; cursor:pointer; box-shadow:var(--fe0-card-shadow);">
+                <div aria-hidden="true" style="font-size:1.5rem; margin-bottom:8px;">📹</div>
+                <h4 style="margin-bottom:4px; color:var(--fe0-text);">Lecture Classroom</h4>
+                <p style="font-size:0.8rem; color:var(--fe0-text-muted);">240p Konkan mode + moving watermark</p>
+              </button>
+              <button onclick="switchScreen('notes-sandbox')" style="font:inherit;color:inherit;text-align:left;background:var(--fe0-card); border:1px solid var(--fe0-card-border); padding:18px; border-radius:14px; cursor:pointer; box-shadow:var(--fe0-card-shadow);">
+                <div aria-hidden="true" style="font-size:1.5rem; margin-bottom:8px;">📄</div>
+                <h4 style="margin-bottom:4px; color:var(--fe0-text);">Secure Notes</h4>
+                <p style="font-size:0.8rem; color:var(--fe0-text-muted);">Canvas sandbox • Formula sheets</p>
+              </button>
+              <button onclick="switchScreen('ai-doubts')" style="font:inherit;color:inherit;text-align:left;background:var(--fe0-card); border:1px solid var(--fe0-card-border); padding:18px; border-radius:14px; cursor:pointer; box-shadow:var(--fe0-card-shadow);">
+                <div aria-hidden="true" style="font-size:1.5rem; margin-bottom:8px;">🤖</div>
+                <h4 style="margin-bottom:4px; color:var(--fe0-text);">AI Doubt Desk</h4>
+                <p style="font-size:0.8rem; color:var(--fe0-text-muted);">Balbharati citation + 1-click teacher</p>
+              </button>
+              <button onclick="switchScreen('cbt-exam')" style="font:inherit;color:inherit;text-align:left;background:var(--fe0-card); border:1px solid var(--fe0-card-border); padding:18px; border-radius:14px; cursor:pointer; box-shadow:var(--fe0-card-shadow);">
+                <div aria-hidden="true" style="font-size:1.5rem; margin-bottom:8px;">🏆</div>
+                <h4 style="margin-bottom:4px; color:var(--fe0-text);">CBT Mock Arena</h4>
+                <p style="font-size:0.8rem; color:var(--fe0-text-muted);">CET +2/0, JEE +4/-1, state percentile</p>
+              </button>
+            </div>
+
+            <!-- Enrolled Batches -->
+            <h3 style="margin:28px 0 14px; font-size:1.1rem; color:var(--fe0-text);">My Enrolled Batches</h3>
+            <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:16px; padding:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; box-shadow:var(--fe0-card-shadow);">
+              <div>
+                <span style="background:#6366f1; color:#fff; font-size:0.7rem; font-weight:800; padding:2px 8px; border-radius:4px;">TARGET 2026</span>
+                <h3 style="margin:8px 0 4px; color:var(--fe0-text);">MHT-CET २०२६ संकल्प विजय क्रॅश कोर्स (PCM/PCB)</h3>
+                <p style="font-size:0.85rem; color:var(--fe0-text-muted);">Faculty: Prof. Anant Kulkarni, Prof. Mandar Joshi, Dr. Suhas Kadam</p>
+                <div style="margin-top:10px; width:260px; background:var(--fe0-bg-alt); height:6px; border-radius:999px; overflow:hidden;">
+                  <div style="width:68%; background:#10b981; height:100%;"></div>
+                </div>
+                <div style="font-size:0.75rem; color:#10b981; margin-top:4px;">68% Syllabus Completed</div>
+              </div>
+              <button onclick="switchScreen('drm-video')" style="background:var(--fe0-primary); color:#fff; border:0; padding:10px 20px; border-radius:8px; font-weight:700; cursor:pointer;">Resume Lecture →</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 3. DRM Video Player with Dynamic Moving Canvas Watermark Screen
+    function renderDRMVideo() {
+      return `
+        <div style="background:var(--fe0-bg); color:var(--fe0-text); font-family:'Inter',sans-serif; padding:24px; min-height:800px; transition:background-color 0.2s, color 0.2s;">
+          <div style="max-width:1100px; margin:0 auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <div>
+                <button onclick="switchScreen('student-dash')" style="background:transparent; border:0; color:var(--fe0-primary); cursor:pointer; font-weight:600;">← Back to Dashboard</button>
+                <h2 style="font-size:1.3rem; margin-top:4px; color:var(--fe0-text);">Rotational Dynamics — Moment of Inertia (परिवलन गतीशास्त्र)</h2>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <span style="background:#10b981; color:#fff; padding:4px 10px; border-radius:6px; font-size:0.75rem; font-weight:800;">FREE DEMO LECTURE</span>
+                <span style="background:var(--fe0-card-sub); border:1px solid var(--fe0-card-border); color:#f59e0b; padding:4px 10px; border-radius:6px; font-size:0.75rem; font-weight:800;">240p KONKAN LOW DATA MODE</span>
+              </div>
+            </div>
+
+            <!-- Video Player Stage with Dynamic Canvas Watermark -->
+            <div style="position:relative; width:100%; height:480px; background:#000; border-radius:14px; overflow:hidden; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+              <!-- Simulated Video Frame Background -->
+              <div style="text-align:center; color:#64748b;">
+                <div style="font-size:3rem; margin-bottom:8px;">🎥</div>
+                <div style="font-weight:700; color:#fff; font-size:1.1rem;">Prof. Anant Kulkarni • Physics Theory & Derivations</div>
+                <div style="font-size:0.85rem; margin-top:4px; color:#cbd5e1;">Theorem of Parallel Axes: $I_0 = I_c + Mh^2$</div>
+              </div>
+
+              <!-- Animated Moving Canvas Watermark Overlay -->
+              <div id="dynamicWatermark" style="position:absolute; top:20%; left:20%; background:rgba(0,0,0,0.4); border:1px dashed rgba(255,255,255,0.3); color:rgba(255,255,255,0.45); font-size:0.78rem; font-weight:800; padding:6px 12px; border-radius:6px; pointer-events:none; transition:all 0.8s ease-in-out;">
+                Aryan Shinde | +91 98201 23456 | YES Panvel | IP: 103.21.54.12
+              </div>
+
+              <!-- Player Controls Bar -->
+              <div style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(transparent, rgba(0,0,0,0.9)); padding:12px 18px; display:flex; justify-content:space-between; align-items:center;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <button aria-label="Play demo lecture" style="background:#6366f1; color:#fff; border:0; width:34px; height:34px; border-radius:50%; cursor:pointer;">▶</button>
+                  <span style="font-size:0.85rem; color:#cbd5e1;">14:32 / 62:10</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px; font-size:0.8rem;">
+                  <select style="background:#1e2238; color:#fff; border:1px solid #333a59; padding:4px 8px; border-radius:6px;">
+                    <option>Quality: 240p (Konkan Mode)</option>
+                    <option>Quality: 480p</option>
+                    <option>Quality: 720p</option>
+                    <option>Quality: 1080p</option>
+                  </select>
+                  <select style="background:#1e2238; color:#fff; border:1px solid #333a59; padding:4px 8px; border-radius:6px;">
+                    <option>Speed: 1.0x</option>
+                    <option>Speed: 1.25x</option>
+                    <option>Speed: 1.5x</option>
+                    <option>Speed: 2.0x</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chapters & Notes Bar -->
+            <div style="margin-top:18px; display:grid; grid-template-columns:2fr 1fr; gap:18px;">
+              <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:12px; padding:18px; box-shadow:var(--fe0-card-shadow);">
+                <h3 style="font-size:1rem; margin-bottom:10px; color:var(--fe0-text);">Lecture Chapters</h3>
+                <div style="display:flex; flex-direction:column; gap:8px; font-size:0.85rem;">
+                  <div style="display:flex; justify-content:space-between; color:var(--fe0-primary);"><span>00:00 — Introduction & Angular Momentum</span><span>12 min</span></div>
+                  <div style="display:flex; justify-content:space-between; color:var(--fe0-text); cursor:pointer;"><span>14:32 — Parallel Axes Theorem Derivation</span><span>24 min</span></div>
+                  <div style="display:flex; justify-content:space-between; color:var(--fe0-text); cursor:pointer;"><span>38:40 — MHT-CET & JEE Past Questions Solving</span><span>23 min</span></div>
+                </div>
+              </div>
+              <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:12px; padding:18px; text-align:center; box-shadow:var(--fe0-card-shadow);">
+                <h3 style="font-size:1rem; margin-bottom:10px; color:var(--fe0-text);">Attached Study Kit</h3>
+                <button onclick="switchScreen('notes-sandbox')" style="background:var(--fe0-primary); color:#fff; border:0; padding:8px 14px; border-radius:8px; font-weight:700; font-size:0.85rem; width:100%; margin-bottom:8px; cursor:pointer;">📄 Open Canvas Notes</button>
+                <button onclick="switchScreen('cbt-exam')" style="background:var(--fe0-card-sub); color:#f59e0b; border:1px solid #f59e0b; padding:8px 14px; border-radius:8px; font-weight:700; font-size:0.85rem; width:100%; cursor:pointer;">📝 Practice Chapter DPP</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 4. Canvas Notes Sandbox Screen
+    function renderNotesSandbox() {
+      return `
+        <div style="background:var(--fe0-bg); color:var(--fe0-text); font-family:'Inter',sans-serif; padding:24px; min-height:800px; transition:background-color 0.2s, color 0.2s;">
+          <div style="max-width:1000px; margin:0 auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <div>
+                <button onclick="switchScreen('student-dash')" style="background:transparent; border:0; color:var(--fe0-primary); cursor:pointer; font-weight:600;">← Back to Dashboard</button>
+                <h2 style="font-size:1.3rem; margin-top:4px; color:var(--fe0-text);">Rotational Dynamics — Official Formula Sheet & Notes</h2>
+              </div>
+              <div style="background:rgba(239,68,68,0.15); border:1px solid #ef4444; color:#ef4444; padding:5px 12px; border-radius:8px; font-size:0.75rem; font-weight:800;">
+                🚫 SCREEN CAPTURE & DOWNLOAD PROTECTED
+              </div>
+            </div>
+
+            <!-- Canvas Sandboxed Notes Paper -->
+            <div style="background:var(--fe0-paper-bg); color:var(--fe0-paper-text); border:1px solid var(--fe0-card-border); border-radius:12px; padding:40px; box-shadow:var(--fe0-card-shadow); position:relative; min-height:550px; font-family:'Newsreader',Georgia,serif; transition:background-color 0.2s, color 0.2s;">
+              <!-- Moving Watermark on Notes -->
+              <div style="position:absolute; top:35%; left:30%; transform:rotate(-25deg); color:rgba(127,127,127,0.12); font-size:1.8rem; font-weight:900; font-family:sans-serif; pointer-events:none;">
+                Aryan Shinde • 9820123456 • YES Panvel
+              </div>
+
+              <div style="border-bottom:2px solid var(--fe0-paper-text); padding-bottom:10px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:flex-end;">
+                <div>
+                  <h2 style="font-size:1.6rem; margin:0; color:var(--fe0-paper-text);">YES Classes Panvel — Physics Master Notes</h2>
+                  <small style="font-family:system-ui; color:var(--fe0-text-muted);">Standard 12th HSC + MHT-CET / JEE • Chapter 1: Rotational Dynamics</small>
+                </div>
+                <div style="font-family:system-ui; font-weight:700; font-size:0.85rem; color:var(--fe0-paper-text);">Page 1 of 18</div>
+              </div>
+
+              <h3 style="font-size:1.2rem; margin-bottom:8px; color:var(--fe0-paper-text);">1. Theorem of Parallel Axes (समांतर अक्ष प्रमेय)</h3>
+              <p style="font-size:1rem; line-height:1.6;">The moment of inertia ($I_0$) of a plane lamina or rigid body about any axis is equal to its moment of inertia ($I_c$) about a parallel axis passing through its centre of mass plus the product of the mass ($M$) of the body and the square of the perpendicular distance ($h$) between the two axes.</p>
+              
+              <div style="background:var(--fe0-bg-alt); border:1px solid var(--fe0-card-border); border-radius:8px; padding:14px; margin:16px 0; font-family:system-ui; font-weight:700; font-size:1.1rem; text-align:center;">
+                Formula: &nbsp; <span style="color:#b45309;">I<sub>0</sub> = I<sub>c</sub> + M · h<sup>2</sup></span>
+              </div>
+
+              <h3 style="font-size:1.2rem; margin-top:20px; margin-bottom:8px; color:var(--fe0-paper-text);">2. Standard Moments of Inertia Reference Table</h3>
+              <table style="width:100%; border-collapse:collapse; font-family:system-ui; font-size:0.85rem; margin-top:10px;">
+                <tr style="background:var(--fe0-th-bg); color:var(--fe0-th-text);"><th style="padding:6px; border:1px solid var(--fe0-card-border);">Body</th><th style="padding:6px; border:1px solid var(--fe0-card-border);">Axis of Rotation</th><th style="padding:6px; border:1px solid var(--fe0-card-border);">M.I. Formula</th></tr>
+                <tr><td style="padding:6px; border:1px solid var(--fe0-card-border);">Thin Ring / Hoop</td><td style="padding:6px; border:1px solid var(--fe0-card-border);">Transverse through center</td><td style="padding:6px; border:1px solid var(--fe0-card-border);">MR<sup>2</sup></td></tr>
+                <tr><td style="padding:6px; border:1px solid var(--fe0-card-border);">Uniform Solid Disc</td><td style="padding:6px; border:1px solid var(--fe0-card-border);">Transverse through center</td><td style="padding:6px; border:1px solid var(--fe0-card-border);">½ MR<sup>2</sup></td></tr>
+                <tr><td style="padding:6px; border:1px solid var(--fe0-card-border);">Uniform Solid Sphere</td><td style="padding:6px; border:1px solid var(--fe0-card-border);">About any diameter</td><td style="padding:6px; border:1px solid var(--fe0-card-border);">⅖ MR<sup>2</sup></td></tr>
+              </table>
+            </div>
+
+            <!-- Bottom Notes Pagination -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+              <button style="background:var(--fe0-card); color:var(--fe0-text); border:1px solid var(--fe0-card-border); padding:8px 16px; border-radius:8px; cursor:pointer;">← Previous Page</button>
+              <span style="font-size:0.85rem; color:var(--fe0-text-muted);">Page 1 of 18</span>
+              <button style="background:var(--fe0-primary); color:#fff; border:0; padding:8px 16px; border-radius:8px; font-weight:700; cursor:pointer;">Next Page →</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. AI Doubt Desk Screen
+    function renderAIDoubts() {
+      return `
+        <div style="background:var(--fe0-bg); color:var(--fe0-text); font-family:'Inter',sans-serif; padding:24px; min-height:800px; transition:background-color 0.2s, color 0.2s;">
+          <div style="max-width:900px; margin:0 auto;">
+            <button onclick="switchScreen('student-dash')" style="background:transparent; border:0; color:var(--fe0-primary); cursor:pointer; font-weight:600; margin-bottom:12px;">← Back to Dashboard</button>
+            <h2 style="font-size:1.4rem; margin-bottom:4px; color:var(--fe0-text);">AI Doubt Clearing Desk (शंका निवारण कक्ष)</h2>
+            <p style="color:var(--fe0-text-muted); font-size:0.85rem; margin-bottom:20px;">Instant AI response indexed from Balbharati & NCERT textbooks • 1-Click Teacher Escalation with Stylus Whiteboard & Voice notes.</p>
+
+            <!-- Submit Doubt Card -->
+            <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:14px; padding:20px; margin-bottom:24px; box-shadow:var(--fe0-card-shadow);">
+              <h3 style="font-size:1rem; margin-bottom:12px; color:var(--fe0-text);">Ask a New Question</h3>
+              <div style="display:flex; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+                <label for="doubtSubject" style="font-size:0.85rem; color:var(--fe0-text); align-self:center;">Subject</label>
+                <select id="doubtSubject" name="doubt-subject" style="background:var(--fe0-input-bg); color:var(--fe0-text); border:1px solid var(--fe0-input-border); padding:8px 12px; border-radius:8px; font-size:0.85rem;">
+                  <option>PHYSICS</option>
+                  <option>CHEMISTRY</option>
+                  <option>MATHEMATICS</option>
+                  <option>BOOK_KEEPING_ACCOUNTANCY</option>
+                  <option>ECONOMICS</option>
+                </select>
+                <button style="background:var(--fe0-card-sub); color:var(--fe0-text); border:1px solid var(--fe0-card-border); padding:8px 12px; border-radius:8px; font-size:0.85rem; cursor:pointer;">📷 Attach Question Photo</button>
+                <button style="background:var(--fe0-card-sub); color:var(--fe0-text); border:1px solid var(--fe0-card-border); padding:8px 12px; border-radius:8px; font-size:0.85rem; cursor:pointer;">🎤 Record Marathi Voice</button>
+              </div>
+              <textarea id="doubtText" name="doubt-text" rows="3" placeholder="Type your doubt here in Marathi or English, e.g. retirement of a partner…" style="width:100%; background:var(--fe0-input-bg); border:1px solid var(--fe0-input-border); border-radius:8px; color:var(--fe0-text); padding:12px; font-family:inherit; font-size:0.9rem; resize:vertical; margin-bottom:12px;">How is Goodwill treated at the time of retirement of a partner under AS-26?</textarea>
+              <button onclick="handleDoubtSubmit()" style="background:var(--fe0-primary); color:#fff; border:0; padding:10px 20px; border-radius:8px; font-weight:700; cursor:pointer;">Submit Doubt to AI →</button>
+            </div>
+
+            <!-- Solved Doubt Card -->
+            <div id="doubtResultCard" style="background:var(--fe0-card); border:1px solid #10b981; border-radius:14px; padding:20px; box-shadow:var(--fe0-card-shadow);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span style="background:rgba(16,185,129,0.15); color:#10b981; padding:3px 10px; border-radius:999px; font-size:0.75rem; font-weight:800;">✓ AI ANSWER MATCHED (92% CONFIDENCE)</span>
+                <span style="font-size:0.8rem; color:var(--fe0-text-muted);">12th HSC Commerce Textbook Ref</span>
+              </div>
+              <h4 style="font-size:1.05rem; margin-bottom:8px; color:var(--fe0-text);">Goodwill Treatment on Partner Retirement (AS-26)</h4>
+              <p style="color:var(--fe0-text); font-size:0.9rem; line-height:1.6; margin-bottom:14px;">
+                Under Indian Accounting Standard 26 (AS-26), Goodwill can only be recorded in books when monetary consideration is paid. When a partner retires, goodwill is not raised in full; instead, the retiring partner's share of goodwill is compensated directly by the continuing partners in their <b>Gaining Ratio</b>.<br>
+                <i>Journal Entry:</i> Continuing Partners' Capital A/c (Gaining Ratio) Dr. To Retiring Partner's Capital A/c.
+              </p>
+              <div style="background:var(--fe0-bg-alt); border:1px solid var(--fe0-card-border); border-radius:8px; padding:10px; font-size:0.8rem; color:#f59e0b; margin-bottom:14px;">
+                📖 <b>Source Citation:</b> 12th HSC Commerce Book-keeping & Accountancy, Chapter 5 (Retirement of Partner), Page 142.
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--fe0-card-border); padding-top:12px;">
+                <span style="font-size:0.85rem; color:var(--fe0-text-muted);">Still unclear? Ask your assigned Panvel faculty:</span>
+                <button onclick="alert('Doubt Escalated! Ticket #dbt-4819 assigned to Prof. Ramesh Shah (Panvel Studio). You will receive an audio/whiteboard solution in < 45 mins.')" style="background:#f59e0b; color:#000; border:0; padding:8px 16px; border-radius:8px; font-weight:800; cursor:pointer;">शिक्षकांना विचारा (Ask Teacher)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 6. CBT Exam Simulator Screen
+    function renderCBTExam() {
+      return `
+        <div style="background:var(--fe0-bg); color:var(--fe0-text); font-family:'Inter',sans-serif; padding:20px; min-height:800px; transition:background-color 0.2s, color 0.2s;">
+          <div style="max-width:1100px; margin:0 auto;">
+            <!-- CBT Exam Header Bar -->
+            <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:12px; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; box-shadow:var(--fe0-card-shadow);">
+              <div>
+                <h2 style="font-size:1.1rem; margin:0; color:var(--fe0-text);">MHT-CET 2026 Full Syllabus Mock Test #1 (PCM)</h2>
+                <small style="color:var(--fe0-text-muted);">Marking Scheme: Mathematics (+2 / 0), Physics & Chemistry (+1 / 0)</small>
+              </div>
+              <div style="background:#dc2626; color:#fff; font-weight:900; padding:8px 16px; border-radius:8px; font-size:1.1rem; font-variant-numeric:tabular-nums;">
+                ⏱️ 74:28 Remaining
+              </div>
+            </div>
+
+            <!-- CBT Workspace Grid -->
+            <div style="display:grid; grid-template-columns:3fr 1fr; gap:18px;">
+              <!-- Question Display Area -->
+              <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:14px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; min-height:480px; box-shadow:var(--fe0-card-shadow);">
+                <div>
+                  <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--fe0-card-border); padding-bottom:10px; margin-bottom:16px;">
+                    <span style="font-weight:700; color:var(--fe0-primary);">Question 14 of 50 • Section: Mathematics</span>
+                    <span style="color:#10b981; font-weight:800;">+2.0 Marks / 0 Negative</span>
+                  </div>
+                  <h4 style="font-size:1.1rem; line-height:1.5; margin-bottom:16px; color:var(--fe0-text);">
+                    Find the general solution of the differential equation:<br>
+                    <span style="color:#f59e0b; font-family:serif; font-size:1.25rem;">dy/dx + y · tan(x) = sec(x)</span>
+                  </h4>
+                  <div style="display:flex; flex-direction:column; gap:10px;">
+                    <label style="background:var(--fe0-bg-alt); border:1px solid var(--fe0-card-border); color:var(--fe0-text); padding:12px; border-radius:8px; cursor:pointer; display:flex; gap:10px; align-items:center;">
+                      <input type="radio" name="opt" checked>
+                      <span>(A) &nbsp; y · sec(x) = tan(x) + c</span>
+                    </label>
+                    <label style="background:var(--fe0-bg-alt); border:1px solid var(--fe0-card-border); color:var(--fe0-text); padding:12px; border-radius:8px; cursor:pointer; display:flex; gap:10px; align-items:center;">
+                      <input type="radio" name="opt">
+                      <span>(B) &nbsp; y · cos(x) = sin(x) + c</span>
+                    </label>
+                    <label style="background:var(--fe0-bg-alt); border:1px solid var(--fe0-card-border); color:var(--fe0-text); padding:12px; border-radius:8px; cursor:pointer; display:flex; gap:10px; align-items:center;">
+                      <input type="radio" name="opt">
+                      <span>(C) &nbsp; y = sin(x) + c · cos(x)</span>
+                    </label>
+                    <label style="background:var(--fe0-bg-alt); border:1px solid var(--fe0-card-border); color:var(--fe0-text); padding:12px; border-radius:8px; cursor:pointer; display:flex; gap:10px; align-items:center;">
+                      <input type="radio" name="opt">
+                      <span>(D) &nbsp; y · tan(x) = sec(x) + c</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- CBT Action Buttons -->
+                <div style="display:flex; justify-content:space-between; margin-top:24px; border-top:1px solid var(--fe0-card-border); padding-top:16px;">
+                  <button style="background:var(--fe0-card-sub); color:var(--fe0-text); border:1px solid var(--fe0-card-border); padding:8px 14px; border-radius:8px; cursor:pointer;">Mark for Review</button>
+                  <div style="display:flex; gap:8px;">
+                    <button style="background:var(--fe0-card-sub); color:var(--fe0-text); border:1px solid var(--fe0-card-border); padding:8px 14px; border-radius:8px; cursor:pointer;">Clear Response</button>
+                    <button onclick="alert('Response Saved! Advancing to Question 15.')" style="background:var(--fe0-primary); color:#fff; border:0; padding:8px 18px; border-radius:8px; font-weight:700; cursor:pointer;">Save & Next →</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Question Palette Sidebar -->
+              <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:14px; padding:18px; box-shadow:var(--fe0-card-shadow);">
+                <h4 style="font-size:0.9rem; margin-bottom:12px; color:var(--fe0-text);">Question Status Palette</h4>
+                <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-bottom:16px;">
+                  <button style="background:#10b981; color:#fff; border:0; padding:6px; border-radius:4px; font-weight:700; font-size:0.75rem;">1</button>
+                  <button style="background:#10b981; color:#fff; border:0; padding:6px; border-radius:4px; font-weight:700; font-size:0.75rem;">2</button>
+                  <button style="background:#f59e0b; color:#fff; border:0; padding:6px; border-radius:4px; font-weight:700; font-size:0.75rem;">3</button>
+                  <button style="background:#10b981; color:#fff; border:0; padding:6px; border-radius:4px; font-weight:700; font-size:0.75rem;">4</button>
+                  <button style="background:#475569; color:#fff; border:0; padding:6px; border-radius:4px; font-weight:700; font-size:0.75rem;">5</button>
+                  <button style="background:#6366f1; color:#fff; border:0; padding:6px; border-radius:4px; font-weight:700; font-size:0.75rem;">14</button>
+                </div>
+                <div style="font-size:0.75rem; color:var(--fe0-text-muted); display:flex; flex-direction:column; gap:4px; margin-bottom:20px;">
+                  <div>🟢 Green: Answered (22)</div>
+                  <div>🟠 Orange: Marked for Review (3)</div>
+                  <div>⚪ Grey: Not Visited (25)</div>
+                </div>
+                <button onclick="alert('Exam Submitted! Score: 86/100 • State Percentile: 96.42% • Weak Area: Rotational Dynamics Problem 4.')" style="width:100%; background:#dc2626; color:#fff; border:0; padding:12px; border-radius:8px; font-weight:800; cursor:pointer;">SUBMIT TEST</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 7. Teacher Studio Dashboard Screen
+    function renderTeacherStudio() {
+      return `
+        <div style="background:var(--fe0-bg); color:var(--fe0-text); font-family:'Inter',sans-serif; padding:24px; min-height:800px; transition:background-color 0.2s, color 0.2s;">
+          <div style="max-width:1100px; margin:0 auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+              <div>
+                <h2 style="font-size:1.4rem; margin:0; color:var(--fe0-text);">Prof. Anant Kulkarni — Educator Studio (शिक्षक स्टुडिओ)</h2>
+                <small style="color:var(--fe0-text-muted);">Senior Physics Faculty • YES Classes Panvel Branch</small>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button onclick="switchScreen('teacher-upload')" style="background:var(--fe0-primary); color:#fff; border:0; padding:8px 16px; border-radius:8px; font-weight:700; cursor:pointer;">+ Upload Lecture</button>
+                <button onclick="switchScreen('teacher-whiteboard')" style="background:#f59e0b; color:#000; border:0; padding:8px 16px; border-radius:8px; font-weight:800; cursor:pointer;">🎨 Open Whiteboard</button>
+              </div>
+            </div>
+
+            <!-- Studio Stats Grid -->
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-bottom:24px;">
+              <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:12px; padding:18px; box-shadow:var(--fe0-card-shadow);">
+                <div style="font-size:0.75rem; color:var(--fe0-text-muted);">ACTIVE STUDENTS</div>
+                <div style="font-size:1.8rem; font-weight:800; margin:6px 0; color:var(--fe0-text);">3,420</div>
+                <div style="font-size:0.75rem; color:#10b981;">Across 3 Batches</div>
+              </div>
+              <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:12px; padding:18px; box-shadow:var(--fe0-card-shadow);">
+                <div style="font-size:0.75rem; color:var(--fe0-text-muted);">PENDING DOUBTS</div>
+                <div style="font-size:1.8rem; font-weight:800; margin:6px 0; color:#f59e0b;">3 Escalated</div>
+                <div style="font-size:0.75rem; color:#f59e0b;">Avg SLA: 34 mins</div>
+              </div>
+              <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:12px; padding:18px; box-shadow:var(--fe0-card-shadow);">
+                <div style="font-size:0.75rem; color:var(--fe0-text-muted);">TODAY'S SCHEDULE</div>
+                <div style="font-size:1.1rem; font-weight:800; margin:6px 0; color:var(--fe0-primary);">05:30 PM (Panvel Lab)</div>
+                <div style="font-size:0.75rem; color:var(--fe0-text-muted);">JEE Sankalp Batch #1</div>
+              </div>
+            </div>
+
+            <!-- Escalated Doubts Queue -->
+            <h3 style="font-size:1.1rem; margin-bottom:14px; color:var(--fe0-text);">Escalated Student Doubts Queue</h3>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:12px; padding:18px; display:flex; justify-content:space-between; align-items:center; box-shadow:var(--fe0-card-shadow);">
+                <div>
+                  <span style="background:#4338ca; color:#fff; font-size:0.7rem; padding:2px 6px; border-radius:4px; font-weight:700;">PHYSICS</span>
+                  <h4 style="margin:6px 0 4px; color:var(--fe0-text);">Why does a hollow cylinder have higher M.I. than a solid cylinder of same mass?</h4>
+                  <small style="color:var(--fe0-text-muted);">Student: Aryan Shinde • 12th Science • Escalated 15 mins ago</small>
+                </div>
+                <button onclick="switchScreen('teacher-whiteboard')" style="background:#f59e0b; color:#000; border:0; padding:8px 14px; border-radius:6px; font-weight:800; cursor:pointer;">Solve on Whiteboard →</button>
+              </div>
+              <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:12px; padding:18px; display:flex; justify-content:space-between; align-items:center; box-shadow:var(--fe0-card-shadow);">
+                <div>
+                  <span style="background:#059669; color:#fff; font-size:0.7rem; padding:2px 6px; border-radius:4px; font-weight:700;">COMMERCE / ACCOUNTS</span>
+                  <h4 style="margin:6px 0 4px; color:var(--fe0-text);">Goodwill journal entry when continuing partners share is changed in Gaining Ratio?</h4>
+                  <small style="color:var(--fe0-text-muted);">Student: Siddhi More • 12th Commerce • Audio Note attached</small>
+                </div>
+                <button onclick="switchScreen('teacher-whiteboard')" style="background:#f59e0b; color:#000; border:0; padding:8px 14px; border-radius:6px; font-weight:800; cursor:pointer;">Solve on Whiteboard →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 8. Teacher Stylus Digital Whiteboard Screen
+    function renderTeacherWhiteboard() {
+      return `
+        <div style="background:var(--fe0-bg); color:var(--fe0-text); font-family:'Inter',sans-serif; padding:20px; min-height:800px; transition:background-color 0.2s, color 0.2s;">
+          <div style="max-width:1100px; margin:0 auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <div>
+                <button onclick="switchScreen('teacher-studio')" style="background:transparent; border:0; color:var(--fe0-primary); cursor:pointer; font-weight:600;">← Back to Studio</button>
+                <h2 style="margin-top:4px; font-size:1.15rem; color:var(--fe0-text);">Faculty Digital Stylus Solver (व्हाईटबोर्ड शंका निवारण)</h2>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button onclick="alert('Recording 45s Marathi audio solution… Done!')" style="background:#ef4444; color:#fff; border:0; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer;">🎤 Record Voice Solution</button>
+                <button onclick="alert('Solution Dispatched to Student Aryan Shinde! Push notification sent.')" style="background:#10b981; color:#fff; border:0; padding:8px 16px; border-radius:8px; font-weight:800; cursor:pointer;">✓ Dispatch to Student</button>
+              </div>
+            </div>
+
+            <!-- Whiteboard Toolbar -->
+            <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:10px; padding:10px 16px; display:flex; gap:14px; align-items:center; margin-bottom:10px; box-shadow:var(--fe0-card-shadow);">
+              <span style="font-size:0.8rem; color:var(--fe0-text-muted);">Pen Color:</span>
+              <button onclick="setPenColor('#ffffff')" aria-label="White pen" style="width:24px; height:24px; border-radius:50%; background:#fff; border:1px solid #444; cursor:pointer;"></button>
+              <button onclick="setPenColor('#f59e0b')" aria-label="Amber pen" style="width:24px; height:24px; border-radius:50%; background:#f59e0b; border:0; cursor:pointer;"></button>
+              <button onclick="setPenColor('#10b981')" aria-label="Green pen" style="width:24px; height:24px; border-radius:50%; background:#10b981; border:0; cursor:pointer;"></button>
+              <button onclick="setPenColor('#6366f1')" aria-label="Indigo pen" style="width:24px; height:24px; border-radius:50%; background:#6366f1; border:0; cursor:pointer;"></button>
+              <span style="font-size:0.8rem; color:var(--fe0-text-muted); margin-left:14px;">Pen Size:</span>
+              <button onclick="setPenSize(2)" style="background:var(--fe0-card-sub); color:var(--fe0-text); border:1px solid var(--fe0-card-border); padding:4px 10px; border-radius:4px; font-size:0.75rem; cursor:pointer;">Thin</button>
+              <button onclick="setPenSize(4)" style="background:var(--fe0-card-sub); color:var(--fe0-text); border:1px solid var(--fe0-card-border); padding:4px 10px; border-radius:4px; font-size:0.75rem; cursor:pointer;">Medium</button>
+              <button onclick="setPenSize(8)" style="background:var(--fe0-card-sub); color:var(--fe0-text); border:1px solid var(--fe0-card-border); padding:4px 10px; border-radius:4px; font-size:0.75rem; cursor:pointer;">Thick</button>
+              <button onclick="clearWhiteboard()" style="margin-left:auto; background:var(--fe0-card-sub); color:var(--fe0-text); border:1px solid var(--fe0-card-border); padding:4px 12px; border-radius:6px; font-size:0.75rem; cursor:pointer;">Clear Canvas</button>
+            </div>
+
+            <!-- Interactive Drawing Canvas -->
+            <div style="background:var(--fe0-board-bg); border:2px solid var(--fe0-card-border); border-radius:12px; overflow-x:auto; position:relative; box-shadow:0 6px 20px rgba(0,0,0,0.25);">
+              <canvas id="whiteboardCanvas" role="img" aria-label="Faculty whiteboard: step-by-step proof of the parallel-axes theorem. Draw with mouse, touch, or stylus; pen controls above are keyboard accessible." width="1060" height="480" style="display:block; cursor:crosshair; background:var(--fe0-board-bg); max-width:none; touch-action:none; user-select:none; -webkit-user-select:none;"></canvas>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 9. Teacher Lecture Upload & Transcode Screen
+    function renderTeacherUpload() {
+      return `
+        <div style="background:var(--fe0-bg); color:var(--fe0-text); font-family:'Inter',sans-serif; padding:24px; min-height:800px; transition:background-color 0.2s, color 0.2s;">
+          <div style="max-width:800px; margin:0 auto;">
+            <button onclick="switchScreen('teacher-studio')" style="background:transparent; border:0; color:var(--fe0-primary); cursor:pointer; font-weight:600; margin-bottom:12px;">← Back to Studio</button>
+            <h2 style="font-size:1.4rem; margin-bottom:4px; color:var(--fe0-text);">Lecture Upload & Multi-Bitrate Transcoding Hub</h2>
+            <p style="color:var(--fe0-text-muted); font-size:0.85rem; margin-bottom:20px;">Upload raw lecture MP4. Automated FFmpeg worker transcodes into 1080p, 720p, 480p and 240p Konkan mode with AES-128 HLS chunk encryption.</p>
+
+            <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:14px; padding:24px; box-shadow:var(--fe0-card-shadow);">
+              <div style="margin-bottom:16px;">
+                <label for="upBatch" style="display:block; font-size:0.85rem; color:var(--fe0-text); margin-bottom:6px;">Select Course & Batch:</label>
+                <select id="upBatch" name="batch" autocomplete="off" style="width:100%; background:var(--fe0-input-bg); color:var(--fe0-text); border:1px solid var(--fe0-input-border); padding:10px; border-radius:8px;">
+                  <option>MHT-CET 2026 Target Toppers (Engineering)</option>
+                  <option>JEE Main & Advanced 2026 Sankalp Rankers</option>
+                  <option>NEET-UG 2026 Shaurya Medical Champions</option>
+                  <option>12th HSC Commerce Board & CA Foundation Pre</option>
+                </select>
+              </div>
+
+              <div style="margin-bottom:16px;">
+                <label for="upTitle" style="display:block; font-size:0.85rem; color:var(--fe0-text); margin-bottom:6px;">Lecture Title:</label>
+                <input id="upTitle" name="lecture-title" autocomplete="off" type="text" value="Oscillations — Simple Harmonic Motion & Spring Mass System" style="width:100%; background:var(--fe0-input-bg); color:var(--fe0-text); border:1px solid var(--fe0-input-border); padding:10px; border-radius:8px;">
+              </div>
+
+              <div style="display:flex; gap:14px; margin-bottom:20px;">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.85rem; color:var(--fe0-text);">
+                  <input type="checkbox" checked> <span>Mark as 1 of 2 Free Demo Lectures</span>
+                </label>
+              </div>
+
+              <!-- Upload Drag & Drop Area -->
+              <div style="border:2px dashed var(--fe0-primary); border-radius:12px; padding:36px; text-align:center; background:var(--fe0-bg-alt); margin-bottom:20px; cursor:pointer;">
+                <div style="font-size:2.5rem; margin-bottom:10px;">📁</div>
+                <div style="font-weight:700; margin-bottom:4px; color:var(--fe0-text);">Drag & drop raw lecture video (.mp4) here</div>
+                <div style="font-size:0.8rem; color:var(--fe0-text-muted);">Supports 4K / 1080p raw recordings up to 5GB</div>
+              </div>
+
+              <!-- Transcoding Status Progression -->
+              <div style="background:var(--fe0-bg-alt); border:1px solid var(--fe0-card-border); border-radius:10px; padding:14px; margin-bottom:20px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:6px;">
+                  <span style="color:var(--fe0-text);">FFmpeg HLS Transcoding Status:</span>
+                  <span style="color:#10b981; font-weight:700;">AES-128 Encryption Active</span>
+                </div>
+                <div style="font-size:0.75rem; color:var(--fe0-text-muted); display:flex; gap:8px;">
+                  <span style="color:#10b981;">✓ 240p Konkan</span>
+                  <span style="color:#10b981;">✓ 480p SD</span>
+                  <span style="color:#10b981;">✓ 720p HD</span>
+                  <span style="color:#10b981;">✓ 1080p FHD</span>
+                </div>
+              </div>
+
+              <button onclick="alert('Lecture Queued! Job #job-8192 started. Students will be notified when live.')" style="width:100%; background:var(--fe0-primary); color:#fff; border:0; padding:12px; border-radius:8px; font-weight:700; cursor:pointer;">Publish Encrypted Lecture →</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 10. Admin Telemetry Hub Screen
+    function renderAdminTelemetry() {
+      return `
+        <div style="background:var(--fe0-bg); color:var(--fe0-text); font-family:'Inter',sans-serif; padding:24px; min-height:800px; transition:background-color 0.2s, color 0.2s;">
+          <div style="max-width:1100px; margin:0 auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+              <div>
+                <h2 style="font-size:1.4rem; margin:0; color:var(--fe0-text);">Admin Operations Hub (प्रशासकीय नियंत्रण केंद्र)</h2>
+                <small style="color:var(--fe0-text-muted);">YES Classes Panvel • Real-time Telemetry & Security Monitor</small>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button onclick="switchScreen('admin-forensics')" style="background:var(--fe0-card-sub); color:#f59e0b; border:1px solid #f59e0b; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer;">🔍 Watermark Decoder</button>
+                <button onclick="switchScreen('admin-batches')" style="background:var(--fe0-primary); color:#fff; border:0; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer;">🧾 Batch & GST Invoices</button>
+              </div>
+            </div>
+
+            <!-- Telemetry Metrics Grid -->
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; margin-bottom:24px;">
+              <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:14px; padding:20px; box-shadow:var(--fe0-card-shadow);">
+                <div style="font-size:0.75rem; color:var(--fe0-text-muted); font-weight:700;">CONCURRENT STREAMS</div>
+                <div style="font-size:2.2rem; font-weight:900; margin:6px 0; color:#10b981; font-variant-numeric:tabular-nums;">528 Live</div>
+                <div style="font-size:0.75rem; color:var(--fe0-text-muted);">38% on 240p Konkan Mode</div>
+              </div>
+              <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:14px; padding:20px; box-shadow:var(--fe0-card-shadow);">
+                <div style="font-size:0.75rem; color:var(--fe0-text-muted); font-weight:700;">SERVER CPU / MEMORY</div>
+                <div style="font-size:2.2rem; font-weight:900; margin:6px 0; color:var(--fe0-primary); font-variant-numeric:tabular-nums;">26% / 44%</div>
+                <div style="font-size:0.75rem; color:var(--fe0-text-muted);">PostgreSQL 16 Multi-AZ OK</div>
+              </div>
+              <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:14px; padding:20px; box-shadow:var(--fe0-card-shadow);">
+                <div style="font-size:0.75rem; color:var(--fe0-text-muted); font-weight:700;">FACULTY DOUBT SLA</div>
+                <div style="font-size:2.2rem; font-weight:900; margin:6px 0; color:#f59e0b; font-variant-numeric:tabular-nums;">34 Mins</div>
+                <div style="font-size:0.75rem; color:var(--fe0-text-muted);">Target: < 60 mins</div>
+              </div>
+            </div>
+
+            <!-- Active Sessions & Kill-Switch Table -->
+            <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:14px; padding:20px; box-shadow:var(--fe0-card-shadow);">
+              <h3 style="font-size:1.1rem; margin-bottom:14px; color:var(--fe0-text);">Active Student Sessions (Single-Device Enforcement)</h3>
+              <table style="width:100%; border-collapse:collapse; font-size:0.85rem; text-align:left; font-variant-numeric:tabular-nums;">
+                <thead>
+                  <tr style="border-bottom:1px solid var(--fe0-card-border); color:var(--fe0-text-muted);">
+                    <th scope="col" style="padding:10px 6px;">Student</th>
+                    <th scope="col">Mobile</th>
+                    <th scope="col">Center</th>
+                    <th scope="col">Current Activity</th>
+                    <th scope="col">IP / Device</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid var(--fe0-card-border);">
+                    <td style="padding:10px 6px; font-weight:700; color:var(--fe0-text);">Aryan Shinde</td>
+                    <td translate="no" style="color:var(--fe0-text);">+91 98201 23456</td>
+                    <td style="color:var(--fe0-text);">Panvel Hub</td>
+                    <td style="color:var(--fe0-text);">Watching Physics Lecture</td>
+                    <td translate="no" style="color:var(--fe0-text);">103.21.54.12 • Windows Chrome</td>
+                    <td><button onclick="if(confirm('Terminate this session? Aryan Shinde will be force-logged out on all devices.'))alert('Session Terminated! WebSocket FORCE_LOGOUT sent to device.')" style="background:#dc2626; color:#fff; border:0; padding:4px 10px; border-radius:6px; font-size:0.75rem; cursor:pointer;">Terminate</button></td>
+                  </tr>
+                  <tr style="border-bottom:1px solid var(--fe0-card-border);">
+                    <td style="padding:10px 6px; font-weight:700; color:var(--fe0-text);">Siddhi More</td>
+                    <td translate="no" style="color:var(--fe0-text);">+91 98209 87654</td>
+                    <td style="color:var(--fe0-text);">Kamothe Branch</td>
+                    <td style="color:var(--fe0-text);">Taking Commerce Mock #2</td>
+                    <td translate="no" style="color:var(--fe0-text);">103.21.55.88 • Android App</td>
+                    <td><button onclick="if(confirm('Terminate this session? Siddhi More will be force-logged out on all devices.'))alert('Session Terminated!')" style="background:#dc2626; color:#fff; border:0; padding:4px 10px; border-radius:6px; font-size:0.75rem; cursor:pointer;">Terminate</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 11. Admin Watermark Forensic Decoder Screen
+    function renderAdminForensics() {
+      return `
+        <div style="background:var(--fe0-bg); color:var(--fe0-text); font-family:'Inter',sans-serif; padding:24px; min-height:800px; transition:background-color 0.2s, color 0.2s;">
+          <div style="max-width:800px; margin:0 auto;">
+            <button onclick="switchScreen('admin-telemetry')" style="background:transparent; border:0; color:var(--fe0-primary); cursor:pointer; font-weight:600; margin-bottom:12px;">← Back to Telemetry</button>
+            <h2 style="font-size:1.4rem; margin-bottom:4px; color:var(--fe0-text);">Anti-Piracy Watermark Forensic Decoder</h2>
+            <p style="color:var(--fe0-text-muted); font-size:0.85rem; margin-bottom:20px;">If course material or video screenshot is leaked online, enter the watermark digits or IP stamp to identify the exact student account.</p>
+
+            <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:14px; padding:24px; margin-bottom:24px; box-shadow:var(--fe0-card-shadow);">
+              <label style="display:block; font-size:0.85rem; color:var(--fe0-text); margin-bottom:8px;">Enter Watermark Leak String or Phone digits:</label>
+              <div style="display:flex; gap:10px; margin-bottom:14px;">
+                <input id="wmInput" name="wm-query" autocomplete="off" spellcheck="false" type="text" value="98****3456 | 103.21.54.12" style="flex:1; background:var(--fe0-input-bg); color:var(--fe0-text); border:1px solid var(--fe0-input-border); padding:10px; border-radius:8px;">
+                <button onclick="handleWatermarkDecode()" style="background:#f59e0b; color:#000; border:0; padding:10px 20px; border-radius:8px; font-weight:800; cursor:pointer;">Decode Leak →</button>
+              </div>
+            </div>
+
+            <!-- Identified Leak Record -->
+            <div id="wmResultCard" style="background:var(--fe0-card); border:1px solid #dc2626; border-radius:14px; padding:20px; box-shadow:var(--fe0-card-shadow);">
+              <span style="background:rgba(220,38,38,0.15); color:#ef4444; font-size:0.75rem; font-weight:800; padding:3px 10px; border-radius:999px;">🚨 100% FORENSIC MATCH IDENTIFIED</span>
+              <h3 style="margin:12px 0 6px; color:var(--fe0-text);">Student: Aryan Shinde</h3>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:0.85rem; color:var(--fe0-text); margin-top:10px;">
+                <div>Mobile: <b>+91 98201 23456</b></div>
+                <div>Center: <b>Panvel Hub, Navi Mumbai</b></div>
+                <div>Enrolled Batch: <b>MHT-CET 2026 Target Toppers</b></div>
+                <div>IP Address: <b>103.21.54.12 (Airtel Broadband Panvel)</b></div>
+              </div>
+              <div style="margin-top:16px; border-top:1px solid var(--fe0-card-border); padding-top:14px; display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.8rem; color:var(--fe0-text-muted);">Recommended action: Terminate session and issue warning.</span>
+                <button onclick="if(confirm('Revoke this student\'s access? Enrolled batches will be locked immediately.'))alert('Student account flagged and session revoked!')" style="background:#dc2626; color:#fff; border:0; padding:8px 16px; border-radius:8px; font-weight:800; cursor:pointer;">Revoke Student Access</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 12. Admin Batch Pricing & GST Invoicing Screen
+    function renderAdminBatches() {
+      return `
+        <div style="background:var(--fe0-bg); color:var(--fe0-text); font-family:'Inter',sans-serif; padding:24px; min-height:800px; transition:background-color 0.2s, color 0.2s;">
+          <div style="max-width:1100px; margin:0 auto;">
+            <button onclick="switchScreen('admin-telemetry')" style="background:transparent; border:0; color:var(--fe0-primary); cursor:pointer; font-weight:600; margin-bottom:12px;">← Back to Telemetry</button>
+            <h2 style="font-size:1.4rem; margin-bottom:4px; color:var(--fe0-text);">Batch Pricing, Installments & GST Invoicing</h2>
+            <p style="color:var(--fe0-text-muted); font-size:0.85rem; margin-bottom:20px;">Manage per-batch pricing, 2-lecture free trials, installment schedules, and automated GST invoices (SAC 999293 @ 18%).</p>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-bottom:24px;">
+              <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:12px; padding:18px; box-shadow:var(--fe0-card-shadow);">
+                <div style="font-size:0.75rem; color:var(--fe0-text-muted);">TOTAL MONTHLY REVENUE</div>
+                <div style="font-size:1.8rem; font-weight:900; margin:6px 0; color:#10b981;">₹8,90,000</div>
+                <div style="font-size:0.75rem; color:var(--fe0-text-muted);">Razorpay / Cashfree Settlement</div>
+              </div>
+              <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:12px; padding:18px; box-shadow:var(--fe0-card-shadow);">
+                <div style="font-size:0.75rem; color:var(--fe0-text-muted);">GST COLLECTED (18%)</div>
+                <div style="font-size:1.8rem; font-weight:900; margin:6px 0; color:var(--fe0-primary);">₹1,60,200</div>
+                <div style="font-size:0.75rem; color:var(--fe0-text-muted);">SAC Code: 999293 (Coaching)</div>
+              </div>
+            </div>
+
+            <!-- Recent Invoices Table -->
+            <div style="background:var(--fe0-card); border:1px solid var(--fe0-card-border); border-radius:14px; padding:20px; box-shadow:var(--fe0-card-shadow);">
+              <h3 style="font-size:1.1rem; margin-bottom:14px; color:var(--fe0-text);">Recent Payment Invoices</h3>
+              <table style="width:100%; border-collapse:collapse; font-size:0.85rem; text-align:left; font-variant-numeric:tabular-nums;">
+                <thead>
+                  <tr style="border-bottom:1px solid var(--fe0-card-border); color:var(--fe0-text-muted);">
+                    <th scope="col" style="padding:8px 4px;">Invoice #</th>
+                    <th scope="col">Student</th>
+                    <th scope="col">Batch</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">GST (18%)</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid var(--fe0-card-border);">
+                    <td translate="no" style="padding:10px 4px; font-weight:700; color:var(--fe0-primary);">INV-YES-0891</td>
+                    <td style="color:var(--fe0-text);">Aryan Shinde</td>
+                    <td style="color:var(--fe0-text);">MHT-CET 2026 Target Toppers</td>
+                    <td translate="no" style="color:var(--fe0-text);">₹1,999.00</td>
+                    <td translate="no" style="color:var(--fe0-text);">₹304.93</td>
+                    <td><span style="color:#10b981; font-weight:700;">✓ PAID</span></td>
+                  </tr>
+                  <tr style="border-bottom:1px solid var(--fe0-card-border);">
+                    <td translate="no" style="padding:10px 4px; font-weight:700; color:var(--fe0-primary);">INV-YES-0892</td>
+                    <td style="color:var(--fe0-text);">Rohan Deshmukh</td>
+                    <td style="color:var(--fe0-text);">12th HSC Commerce Board & CA Pre</td>
+                    <td translate="no" style="color:var(--fe0-text);">₹1,799.00</td>
+                    <td translate="no" style="color:var(--fe0-text);">₹274.42</td>
+                    <td><span style="color:#10b981; font-weight:700;">✓ PAID</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --------------------------------------------------------------------------
+    // CONTROLLER & SWITCHER LOGIC
+    // --------------------------------------------------------------------------
+
+    function updateView() {
+      const container = document.getElementById('activeScreenContainer');
+      const screensBar = document.getElementById('screensBar');
+      syncHash();
+      updateDocket();
+
+      if (currentFrontend === 'fe0') {
+        screensBar.style.display = 'flex';
+        switch (currentScreen) {
+          case 'landing': container.innerHTML = renderMainLanding(); break;
+          case 'student-dash': container.innerHTML = renderStudentDashboard(); break;
+          case 'drm-video': 
+            container.innerHTML = renderDRMVideo(); 
+            startWatermarkAnimation();
+            break;
+          case 'notes-sandbox': container.innerHTML = renderNotesSandbox(); break;
+          case 'ai-doubts': container.innerHTML = renderAIDoubts(); break;
+          case 'cbt-exam': container.innerHTML = renderCBTExam(); break;
+          case 'teacher-studio': container.innerHTML = renderTeacherStudio(); break;
+          case 'teacher-whiteboard': 
+            container.innerHTML = renderTeacherWhiteboard(); 
+            initWhiteboardCanvas();
+            break;
+          case 'teacher-upload': container.innerHTML = renderTeacherUpload(); break;
+          case 'admin-telemetry': container.innerHTML = renderAdminTelemetry(); break;
+          case 'admin-forensics': container.innerHTML = renderAdminForensics(); break;
+          case 'admin-batches': container.innerHTML = renderAdminBatches(); break;
+          default: container.innerHTML = renderMainLanding();
+        }
+      } else {
+        // FE1–FE5: screens bar stays visible so every portal screen can be
+        // previewed in every taste. Landing keeps its bespoke template.
+        screensBar.style.display = 'flex';
+        if (currentScreen === 'landing') {
+          switch (currentFrontend) {
+            case 'fe1': container.innerHTML = renderFE1(); break;
+            case 'fe2': container.innerHTML = renderFE2(); break;
+            case 'fe3': container.innerHTML = renderFE3(); break;
+            case 'fe4': container.innerHTML = renderFE4(); break;
+            case 'fe5': container.innerHTML = renderFE5(); break;
+          }
+        } else {
+          container.innerHTML = renderVariantScreen(currentFrontend, currentScreen);
+          if (currentScreen === 'drm-video') startWatermarkAnimation();
+          if (currentScreen === 'teacher-whiteboard') initWhiteboardCanvas();
+        }
+      }
+    }
+
+    function selectFrontend(feId, element) {
+      currentFrontend = feId;
+      document.querySelectorAll('.fe-pill').forEach(el => el.classList.remove('active'));
+      if (element) {
+        element.classList.add('active');
+      } else {
+        // Gallery "Open" buttons pass no element — activate the matching pill.
+        const match = Array.from(document.querySelectorAll('.fe-pill')).find(b => (b.getAttribute('onclick') || '').includes("'" + feId + "'"));
+        if (match) match.classList.add('active');
+      }
+      if (viewMode === 'gallery') {
+        setViewMode('single');
+      }
+      updateView();
+    }
+
+    function switchScreen(screenId, element) {
+      currentScreen = screenId;
+      document.querySelectorAll('.screen-pill').forEach(el => el.classList.remove('active'));
+      if (element) {
+        element.classList.add('active');
+      } else {
+        const matchingBtn = Array.from(document.querySelectorAll('.screen-pill')).find(b => b.getAttribute('onclick')?.includes(screenId));
+        if (matchingBtn) matchingBtn.classList.add('active');
+      }
+      // In-preview CTAs (gallery mode) must jump back to single view, otherwise
+      // updateView() would render into the hidden single container (dead click).
+      if (viewMode === 'gallery') { setViewMode('single'); return; }
+      updateView();
+    }
+
+    function setDevice(deviceType, element) {
+      currentDevice = deviceType;
+      const frame = document.getElementById('viewportFrame');
+      frame.className = 'viewport-frame ' + (deviceType === 'full' ? '' : deviceType);
+      document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
+      if (element) element.classList.add('active');
+      syncHash();
+      updateDocket();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const singleContainer = document.getElementById('viewportFrame');
+      const galleryContainer = document.getElementById('galleryContainer');
+      const screensBar = document.getElementById('screensBar');
+
+      document.querySelectorAll('.view-tab-btn').forEach(b => b.classList.remove('active'));
+
+      if (mode === 'gallery') {
+        document.getElementById('btnGalleryView').classList.add('active');
+        singleContainer.style.display = 'none';
+        screensBar.style.display = 'none';
+        galleryContainer.style.display = 'grid';
+        renderGalleryCards();
+      } else {
+        document.getElementById('btnSingleView').classList.add('active');
+        singleContainer.style.display = 'block';
+        galleryContainer.style.display = 'none';
+        updateView();
+      }
+    }
+
+    function renderGalleryCards() {
+      const gallery = document.getElementById('galleryContainer');
+      gallery.innerHTML = `
+        <div class="gallery-card" data-fe="fe0">
+          <div class="gallery-card-header">
+            <div>
+              <div class="gallery-card-title">Frontend 0: Full Platform (12 Screens)</div>
+              <div class="gallery-card-meta">Student • Teacher • Admin Panels</div>
+            </div>
+          </div>
+          <div class="gallery-preview-frame">${renderMainLanding()}</div>
+          <div class="gallery-card-footer">
+            <span style="font-size:0.75rem; color:#8b92b2;">Flagship App Router</span>
+            <span style="display:flex;gap:8px;"><button class="btn-seal" onclick="toggleSeal('fe0')">${approval === 'fe0' ? 'Break seal' : 'Seal this taste'}</button><button class="btn-open-screen" onclick="selectFrontend('fe0'); setViewMode('single');">Open Full Platform →</button></span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-fe="fe1">
+          <div class="gallery-card-header">
+            <div>
+              <div class="gallery-card-title">Frontend 1: Modern Gradient</div>
+              <div class="gallery-card-meta">Port 3001 • Vibrant Purple Gradient</div>
+            </div>
+          </div>
+          <div class="gallery-preview-frame">${renderFE1()}</div>
+          <div class="gallery-card-footer">
+            <span style="font-size:0.75rem; color:#8b92b2;">Clean Gradient Variant</span>
+            <span style="display:flex;gap:8px;"><button class="btn-seal" onclick="toggleSeal('fe1')">${approval === 'fe1' ? 'Break seal' : 'Seal this taste'}</button><button class="btn-open-screen" onclick="selectFrontend('fe1'); setViewMode('single');">Explore Frontend 1 →</button></span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-fe="fe2">
+          <div class="gallery-card-header">
+            <div>
+              <div class="gallery-card-title">Frontend 2: Dark Toppers</div>
+              <div class="gallery-card-meta">Port 3002 • Dark Night Results Edition</div>
+            </div>
+          </div>
+          <div class="gallery-preview-frame">${renderFE2()}</div>
+          <div class="gallery-card-footer">
+            <span style="font-size:0.75rem; color:#8b92b2;">High-Contrast Dark Mode</span>
+            <span style="display:flex;gap:8px;"><button class="btn-seal" onclick="toggleSeal('fe2')">${approval === 'fe2' ? 'Break seal' : 'Seal this taste'}</button><button class="btn-open-screen" onclick="selectFrontend('fe2'); setViewMode('single');">Explore Frontend 2 →</button></span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-fe="fe3">
+          <div class="gallery-card-header">
+            <div>
+              <div class="gallery-card-title">Frontend 3: Junior Playground</div>
+              <div class="gallery-card-meta">Port 3003 • 8th–10th Foundation Joy</div>
+            </div>
+          </div>
+          <div class="gallery-preview-frame">${renderFE3()}</div>
+          <div class="gallery-card-footer">
+            <span style="font-size:0.75rem; color:#8b92b2;">Playful Yellow & Pastel</span>
+            <span style="display:flex;gap:8px;"><button class="btn-seal" onclick="toggleSeal('fe3')">${approval === 'fe3' ? 'Break seal' : 'Seal this taste'}</button><button class="btn-open-screen" onclick="selectFrontend('fe3'); setViewMode('single');">Explore Frontend 3 →</button></span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-fe="fe4">
+          <div class="gallery-card-header">
+            <div>
+              <div class="gallery-card-title">Frontend 4: Panvel Scholar</div>
+              <div class="gallery-card-meta">Port 3004 • Broadsheet & Accounts Fee Register</div>
+            </div>
+          </div>
+          <div class="gallery-preview-frame">${renderFE4()}</div>
+          <div class="gallery-card-footer">
+            <span style="font-size:0.75rem; color:#8b92b2;">Editorial Broadsheet</span>
+            <span style="display:flex;gap:8px;"><button class="btn-seal" onclick="toggleSeal('fe4')">${approval === 'fe4' ? 'Break seal' : 'Seal this taste'}</button><button class="btn-open-screen" onclick="selectFrontend('fe4'); setViewMode('single');">Explore Frontend 4 →</button></span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-fe="fe5">
+          <div class="gallery-card-header">
+            <div>
+              <div class="gallery-card-title">Frontend 5: Campus SaaS OS</div>
+              <div class="gallery-card-meta">Port 3005 • Clean SaaS Dashboard</div>
+            </div>
+          </div>
+          <div class="gallery-preview-frame">${renderFE5()}</div>
+          <div class="gallery-card-footer">
+            <span style="font-size:0.75rem; color:#8b92b2;">Emerald Minimal SaaS</span>
+            <span style="display:flex;gap:8px;"><button class="btn-seal" onclick="toggleSeal('fe5')">${approval === 'fe5' ? 'Break seal' : 'Seal this taste'}</button><button class="btn-open-screen" onclick="selectFrontend('fe5'); setViewMode('single');">Explore Frontend 5 →</button></span>
+          </div>
+        </div>
+      `;
+      gallery.querySelectorAll('.gallery-card').forEach(card => {
+        card.classList.toggle('sealed-card', card.getAttribute('data-fe') === approval);
+      });
+    }
+
+    // --------------------------------------------------------------------------
+    // DYNAMIC WATERMARK ANIMATION (Shifts coordinates every 12 seconds)
+    // --------------------------------------------------------------------------
+    let watermarkTimer = null;
+    function startWatermarkAnimation() {
+      if (watermarkTimer) clearInterval(watermarkTimer);
+      // Honor prefers-reduced-motion: keep the watermark static overlay.
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const zones = [
+        { top: '15%', left: '15%' },
+        { top: '15%', left: '60%' },
+        { top: '45%', left: '35%' },
+        { top: '70%', left: '20%' },
+        { top: '70%', left: '65%' },
+        { top: '30%', left: '70%' },
+      ];
+      let currentZone = 0;
+      watermarkTimer = setInterval(() => {
+        const wm = document.getElementById('dynamicWatermark');
+        if (wm) {
+          currentZone = (currentZone + 1) % zones.length;
+          wm.style.top = zones[currentZone].top;
+          wm.style.left = zones[currentZone].left;
+        }
+      }, 5000); // 5 seconds in showcase demo for quick visual validation
+    }
+
+    // --------------------------------------------------------------------------
+    // INTERACTIVE WHITEBOARD CANVAS
+    // --------------------------------------------------------------------------
+    let penColor = '#ffffff';
+    let penSize = 3;
+    let isDrawing = false;
+
+    function initWhiteboardCanvas() {
+      const canvas = document.getElementById('whiteboardCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      // Pre-draw an authentic teacher physics proof
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 3;
+      ctx.font = 'bold 18px sans-serif';
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillText('Theorem of Parallel Axes Proof:', 40, 50);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '16px sans-serif';
+      ctx.fillText('Consider element mass dm at point P(x, y)…', 40, 85);
+      ctx.fillText('I₀ = ∫ r² dm = ∫ [(x + h)² + y²] dm', 40, 120);
+      ctx.fillText('I₀ = ∫ (x² + y²) dm + 2h ∫ x dm + h² ∫ dm', 40, 160);
+
+      ctx.strokeStyle = '#10b981';
+      ctx.fillStyle = '#10b981';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.fillText('Since ∫ x dm = 0 (Center of Mass origin):', 40, 210);
+      ctx.fillText('∴ I₀ = Ic + M · h²   [Q.E.D.]', 40, 250);
+
+      // Mouse and Touch drawing event listeners
+      canvas.onmousedown = (e) => {
+        isDrawing = true;
+        ctx.beginPath();
+        ctx.moveTo(e.offsetX, e.offsetY);
+      };
+
+      canvas.onmousemove = (e) => {
+        if (!isDrawing) return;
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = penSize;
+        ctx.lineCap = 'round';
+        ctx.lineTo(e.offsetX, e.offsetY);
+        ctx.stroke();
+      };
+
+      canvas.onmouseup = () => { isDrawing = false; };
+      canvas.onmouseleave = () => { isDrawing = false; };
+
+      // Touch + stylus drawing (passive:false so the page doesn't scroll mid-stroke)
+      const touchPos = (t) => {
+        const r = canvas.getBoundingClientRect();
+        return [
+          (t.clientX - r.left) * (canvas.width / r.width),
+          (t.clientY - r.top) * (canvas.height / r.height)
+        ];
+      };
+      canvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        isDrawing = true;
+        const p = touchPos(e.touches[0]);
+        ctx.beginPath();
+        ctx.moveTo(p[0], p[1]);
+      }, { passive: false });
+      canvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        if (!isDrawing) return;
+        const p = touchPos(e.touches[0]);
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = penSize;
+        ctx.lineCap = 'round';
+        ctx.lineTo(p[0], p[1]);
+        ctx.stroke();
+      }, { passive: false });
+      const stopTouch = () => { isDrawing = false; };
+      canvas.addEventListener('touchend', stopTouch);
+      canvas.addEventListener('touchcancel', stopTouch);
+    }
+
+    function setPenColor(color) { penColor = color; }
+    function setPenSize(size) { penSize = size; }
+    function clearWhiteboard() {
+      const canvas = document.getElementById('whiteboardCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    // --------------------------------------------------------------------------
+    // INTERACTIVE ACTIONS
+    // --------------------------------------------------------------------------
+    function handleDoubtSubmit() {
+      const text = document.getElementById('doubtText').value;
+      alert(`Doubt submitted to AI Knowledge Base! Searching Balbharati & NCERT text vectors for: “${text.substring(0, 40)}…”`);
+    }
+
+    function handleWatermarkDecode() {
+      const input = document.getElementById('wmInput').value;
+      alert(`Decoded Forensic Leak Record for: "${input}"\nIdentified Student: Aryan Shinde (+91 98201 23456)\nBranch: Panvel Hub, Navi Mumbai\nSession IP: 103.21.54.12`);
+    }
+
+    // Initialize Default View (deep-link via #<frontend>/<screen>/<device>)
+    window.addEventListener('DOMContentLoaded', () => {
+      readHash();
+      activatePillsFromState();
+      applyHubTheme();
+      refreshSealUI();
+      updateView();
+    });
+  </script>
+</body>
+</html>
